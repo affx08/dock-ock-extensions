@@ -1,0 +1,49 @@
+# Questions
+
+## Is Dock-Ock open source?
+
+No. The extensions, these guides and the marketplace's tools are, and they're [on GitHub]({{repo}}).
+
+## Where does it run?
+
+On KDE Plasma 6 with Wayland. It doesn't run on X11, GNOME, Windows or macOS.
+
+## Who can publish?
+
+Anyone with a GitHub account. Every extension goes through the same [review](review.md), ours included.
+
+## Does it cost anything to publish?
+
+No.
+
+## Can I sell an extension?
+
+Not through the marketplace. Everything in it can be installed for free, with its code in the open.
+
+## Can I keep my code private?
+
+Not in the marketplace, because people should be able to see what they run. Nothing stops you from using your own folder with `dock-ock ext dev`.
+
+## Can I use React, Python or Rust?
+
+No. Widgets are written in QML and JavaScript. Compiled code can't be loaded.
+
+## Can a widget read a file or run a command?
+
+No, and there's no permission for it. A widget can talk to a program of yours over the network, with `network:*`, if people type in its address themselves.
+
+## Can a dock style change the icons themselves?
+
+It can put them on a shape, tint them and take their colour away. The pictures come from the person's icon theme.
+
+## Can I change somebody else's extension?
+
+Suggest it on GitHub to its author. If they've gone quiet, publish your own version under your own name, if their license allows it, and say what's different.
+
+## What happens to what my widget stored?
+
+It stays on the person's computer. It's deleted when they remove the extension.
+
+## Do you count installs?
+
+No. There's no number to see, for you or for us. Dock-Ock doesn't report what people install.

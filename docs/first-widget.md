@@ -105,10 +105,10 @@ This saves pictures of the tile and the panel. Check both themes, and try your d
 dock-ock ext check water-count
 ```
 
-It lists anything that would stop it from being accepted. When it says there are no problems, you're ready for [Publishing](publish.md).
+It lists anything that would stop it from being accepted. When it says there are no problems, go through [Get it ready](prepare.md) and send it in.
 
 ## Next
 
-- [Tiles and panels](widgets.md): everything a widget can do
-- [Data and services](services.md): storage, the internet, media, system load
+- [Draw a tile](drawing.md) and [Build a panel](panels.md)
+- [API overview](api.md): everything a widget can read and do
 - [Recipes](recipes.md): short answers to common needs

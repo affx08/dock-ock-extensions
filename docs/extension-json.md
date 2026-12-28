@@ -70,19 +70,12 @@ Dock-Ock shows these as a form. Your code reads them from `prefs`, by `key`.
 | --- | --- |
 | `key` | Letters and numbers, starting with a letter |
 | `title` | The label, up to 60 characters |
-| `type` | See the next table |
+| `type` | What kind of setting it is, listed below |
 | `default` | The value until someone changes it |
 | `options` | For `choice` only: a list of `{ "value": …, "title": … }` |
 | `placeholder` | For text: a faint example |
 
-| Type | What people get | What your code gets |
-| --- | --- | --- |
-| `text` | A text box | Text |
-| `password` | A text box that hides what's typed | Text |
-| `number` | A box that takes numbers | A number |
-| `toggle` | A switch | `true` or `false` |
-| `choice` | A drop-down | The `value` of the chosen option |
-| `color` | A colour picker | Text like `#336699` |
+The types are `text`, `password`, `number`, `toggle`, `choice` and `color`. [Give it settings](preferences.md) shows what each looks like and what your code gets.
 
 Ask for as little as you can. A widget that works before anyone opens its settings is a better widget.
 

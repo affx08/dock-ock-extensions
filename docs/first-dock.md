@@ -1,6 +1,6 @@
 # Your first dock
 
-There are two ways to make a dock. Both end with the same kind of folder.
+There are three ways to make a dock. All end with the same kind of folder.
 
 ## The quick way: from Settings
 
@@ -9,6 +9,10 @@ There are two ways to make a dock. Both end with the same kind of folder.
 3. At the bottom, under **Share this dock**, type a name and press **Save**.
 
 Dock-Ock makes a folder for you and tells you where it is. Put your GitHub name in its `extension.json`, draw an icon, and go to [Publishing](publish.md).
+
+## On this website
+
+The [dock builder](../builder/) shows every change on a dock you can touch, and writes the `style` for you. Run `dock-ock ext new night-shift --dock`, then paste it over the one in `extension.json`.
 
 ## By hand
 

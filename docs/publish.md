@@ -4,12 +4,7 @@ Everything in the marketplace has been run and looked at by a person first.
 
 ## Before you send it
 
-- `dock-ock ext check` finds no problems
-- The `id` begins with your GitHub name in lower case
-- `extension.json` lists at least one screenshot of the real thing in your dock
-- You drew your own icon
-- It works with the light and the dark theme, and on a side of the screen
-- It does something sensible when it isn't set up yet, and when there's no internet
+Go through [Get it ready](prepare.md) and run `dock-ock ext check` once more. The `id` has to begin with your GitHub name in lower case, and `extension.json` has to list at least one screenshot.
 
 ## Send it
 
@@ -22,16 +17,8 @@ If you haven't used GitHub before: open your fork's `extensions` folder on the w
 ## What happens next
 
 1. **Automatic checks** run within a few minutes. At the bottom of your pull request, open the check called *Extension* to read the report, under *Summary*. If something needs fixing, push the fix and they run again. For your first pull request, we have to start them, so allow a little longer.
-2. **We review it.** We install it, use it, and read the code. You get an answer on the pull request: accepted, or what to change.
+2. **We review it.** We install it, use it, and read the code. You get an answer on the pull request: accepted, or what to change. [How review works](review.md) has the details.
 3. **It's published.** Once we approve it, it appears in the marketplace on its own.
-
-## What we look at
-
-- **Does it work?** On every edge, in both themes, after a restart, and offline
-- **Is it safe?** It asks only for what it uses, and the code can be read and understood
-- **Is it good?** It fits the [design guide](design.md) and does what its description says
-- **Is it honest?** No made-up data, no hidden behaviour, nothing misleading
-- **Is it yours?** You made it, or you may share what's in it. Don't use a company's name in a way that looks official
 
 ## What we don't accept
 

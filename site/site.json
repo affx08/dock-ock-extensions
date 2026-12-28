@@ -1,11 +1,92 @@
 {
   "repo": "https://github.com/affx08/dock-ock-extensions",
+  "url": "https://affx08.github.io/dock-ock-extensions/",
   "download": "",
   "docs": [
-    { "title": "Begin", "pages": ["start", "first-widget", "first-dock"] },
-    { "title": "Widgets", "pages": ["widgets", "services", "recipes", "design"] },
-    { "title": "Docks", "pages": ["dock-styles", "dock-shaders"] },
-    { "title": "Reference", "pages": ["extension-json", "permissions", "command-line", "troubleshooting"] },
-    { "title": "Share", "pages": ["publish"] }
-  ]
+    {
+      "title": "Begin",
+      "pages": [
+        "start",
+        "first-widget",
+        "first-dock",
+        "folder",
+        "lifecycle",
+        "terms"
+      ]
+    },
+    {
+      "title": "Make widgets",
+      "pages": [
+        "drawing",
+        "panels",
+        "preferences",
+        "online",
+        "design",
+        "performance",
+        "recipes"
+      ]
+    },
+    {
+      "title": "Make docks",
+      "pages": [
+        "dock-styles",
+        "dock-shaders"
+      ]
+    },
+    {
+      "title": "Examples",
+      "pages": [
+        "example-timer",
+        "example-weather",
+        "example-note",
+        "example-load",
+        "example-aurora"
+      ]
+    },
+    {
+      "title": "API",
+      "pages": [
+        "api",
+        "api-widget",
+        "api-panel",
+        "api-parts",
+        "api-theme",
+        "api-storage",
+        "api-dock",
+        "api-system",
+        "api-media"
+      ]
+    },
+    {
+      "title": "Reference",
+      "pages": [
+        "extension-json",
+        "permissions",
+        "command-line",
+        "rules",
+        "versions"
+      ]
+    },
+    {
+      "title": "Share",
+      "pages": [
+        "prepare",
+        "publish",
+        "review"
+      ]
+    },
+    {
+      "title": "Help",
+      "pages": [
+        "resources",
+        "troubleshooting",
+        "questions",
+        "changelog"
+      ]
+    }
+  ],
+  "moved": {
+    "widgets": "api-widget",
+    "services": "api-dock"
+  }
 }

@@ -12,7 +12,7 @@ Widgets and docks for [Dock-Ock](https://affx08.github.io/dock-ock-extensions/),
 | --- | --- |
 | `extensions/` | Every extension in the marketplace, with its code |
 | `docs/` | The guides |
-| `site/` | The website |
+| `site/` | The website: page templates, and a working copy of the dock in `static/dock.js` |
 | `tools/` | The checks, and what builds the marketplace |
 | `rules.json` | What extensions may contain and ask for |
 | `withdrawn.json` | Extensions that were taken down for safety, and why |
@@ -26,9 +26,11 @@ You need Node 22 and Qt's `qsb` tool.
 ```sh
 npm ci
 npm run check
-npm run build     # makes dist/
+npm run build     # makes dist/, which holds the website and what the app downloads
 ```
+
+To look at the website, serve `dist/` with any web server, such as `python3 -m http.server -d dist`. The list of guides is in `site/site.json`. `{{code:file|first line|last line}}` in a guide quotes a real extension, so examples stay in step with their code.
 
 ## Licenses
 
-Each extension has the license named in its `extension.json`. The tools, guides and website are under the MIT license in [LICENSE](LICENSE). The Dock-Ock name and logo aren't covered by it.
+Each extension has the license named in its `extension.json`. The tools, guides and website are under the MIT license in [LICENSE](LICENSE). The fonts have their own, in `site/static/fonts/LICENSE.txt`. The Dock-Ock name and logo aren't covered by it.

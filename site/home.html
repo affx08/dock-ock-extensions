@@ -1,0 +1,81 @@
+<section class="hero">
+  <svg class="ock" viewBox="0 0 764 516" aria-hidden="true"><use class="body" href="ock.svg#body"/><use class="eyes" href="ock.svg#eyes"/></svg>
+  <h1 class="stretch"><span>The dock that</span> <span>changes its skin</span></h1>
+  <p class="lead">A dock for KDE Plasma that you can shape, dress and fill with widgets other people made. The one at the bottom of this page works, so go ahead and use it.</p>
+  <fieldset class="picker"><legend class="skip">Pick a dock</legend><div></div><p id="about-dock" aria-live="polite"></p></fieldset>
+  <p class="go">{{get}}</p>
+</section>
+
+<section class="band mix">
+  <header><h2>Or grow your own</h2><p>Six shapes, seven materials, seven ways to answer the pointer. Turn anything and watch the dock below. What you end up with is a real dock file: copy it, and it’s ready for Dock-Ock.</p></header>
+  {{builder}}
+</section>
+
+<section class="band widgets">
+  <header><h2>Every arm holds something</h2><p>Widgets sit between your apps, and most open a panel. These are running in the dock on this page, with your real time, your real notes and nobody else’s numbers.</p></header>
+  <ul>
+    <li><button type="button" data-open="timer" aria-pressed="false">Focus timer</button><p>Twenty-five minutes of work, counted down on its tile</p></li>
+    <li><button type="button" data-open="calendar" aria-pressed="false">Calendar</button><p>Today on the icon and the month in the panel. In the app, it also shows the calendars you connect</p></li>
+    <li><button type="button" data-open="weather" aria-pressed="false">Weather</button><p>Name a town and it asks Open-Meteo</p></li>
+    <li><button type="button" data-open="music" aria-pressed="false">Now playing</button><p>In the app it follows any player. Here it plays a tune of its own</p></li>
+    <li><button type="button" data-open="note" aria-pressed="false">Sticky note</button><p>Write one, close the page, come back. It’s still there</p></li>
+    <li><button type="button" data-open="folder" aria-pressed="false">Folder</button><p>Fans out its newest files. These three are templates you can keep</p></li>
+    <li><button type="button" data-open="applications" aria-pressed="false">Applications</button><p>Type a few letters and press Enter</p></li>
+  </ul>
+</section>
+
+<section class="band manners">
+  <header><h2>It knows where to sit</h2><p>Drag its icons around to reorder them, or drag one far off the dock to let go of it. The trash gives it back.</p></header>
+  <div class="try">
+    <fieldset class="chips"><legend>Side of the screen</legend><label><input type="radio" name="edge" value="left"><span>Left</span></label><label><input type="radio" name="edge" value="bottom" checked><span>Bottom</span></label><label><input type="radio" name="edge" value="right"><span>Right</span></label></fieldset>
+    <label class="switch"><input type="checkbox" id="hide" role="switch"><span>Hide until the pointer reaches the edge</span></label>
+  </div>
+  <p class="aside">These need a desktop, so they’re only in the app:</p>
+  <dl>
+    <div><dt>See a window before you pick it</dt><dd>Point at an app for live pictures of its windows. Point at a picture and that window shows at full size.</dd></div>
+    <div><dt>Play and pause from the icon</dt><dd>Point at an app that’s playing something and its artwork and controls rise out of the dock.</dd></div>
+    <div><dt>Counts and progress</dt><dd>Unread messages, downloads and copies show on the icon of the app they belong to.</dd></div>
+    <div><dt>Gets out of the way</dt><dd>Hide it always, only when a window needs the space, or only in fullscreen.</dd></div>
+    <div><dt>One screen or all of them</dt><dd>Keep it on the main screen, on every screen, or on the one you’re using.</dd></div>
+    <div><dt>Your icon theme</dt><dd>Icons come from the theme you chose in Plasma, and change with it.</dd></div>
+  </dl>
+</section>
+
+<section class="band shelf">
+  <header><h2>Try on somebody else’s</h2><p>The marketplace holds widgets and docks you add with one click from the app’s settings. Docks can be tried right here.</p></header>
+  {{shelf}}
+  <p><a class="button" href="marketplace/">Browse the marketplace</a></p>
+</section>
+
+<section class="full"><div class="band make">
+  <header><h2>Make one yourself</h2><p>A widget is a folder with a picture, a list of what it needs, and a little QML. This is a whole tile: it counts the glasses of water you drink, and remembers.</p></header>
+  <div class="cols">
+    {{sample}}
+    <ol>
+      <li><b>Start a folder</b>{{cmd-new}}</li>
+      <li><b>See it in your own dock</b><p>It reloads each time you save.</p>{{cmd-dev}}</li>
+      <li><b>Check it</b><p>The same rules we use, before you send it.</p>{{cmd-check}}</li>
+      <li><b>Send it to us</b><p>Open a pull request. We run it, read it and answer you there.</p></li>
+    </ol>
+  </div>
+  <p><a class="button" href="docs/first-widget.html">Make your first widget</a> <a class="button quiet" href="docs/">Read the guides</a></p>
+</div></section>
+
+<section class="band safe">
+  <header><h2>Strangers stay at arm’s length</h2><p>Widgets come from strangers, so Dock-Ock treats them that way.</p></header>
+  <div class="cols">
+    <ul class="facts">
+      <li><b>A person looks first.</b> Nothing reaches the marketplace until we’ve installed it, used it and read its code.</li>
+      <li><b>Each one is on its own.</b> A widget runs in a closed-off process. It can’t see your files, your windows or what you type.</li>
+      <li><b>You see what it asks for.</b> Going online, reading the battery, sending a notification: it’s listed before you install, and again if an update wants more.</li>
+      <li><b>We can pull the plug.</b> If something turns out to be harmful, it stops running everywhere and you’re told why.</li>
+    </ul>
+    <figure class="asks"><figcaption>What Weather asks for</figcaption>{{asks}}</figure>
+  </div>
+</section>
+
+<section class="last">
+  <svg class="ock" viewBox="0 0 764 516" aria-hidden="true"><use class="body" href="ock.svg#body"/><use class="eyes" href="ock.svg#eyes"/></svg>
+  <h2>What will yours look like?</h2>
+  <p class="go"><a class="button" href="builder/">Open the dock builder</a> <a class="button quiet" href="docs/first-dock.html">Make your first dock</a></p>
+</section>

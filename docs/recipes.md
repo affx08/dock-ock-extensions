@@ -1,5 +1,7 @@
 # Recipes
 
+Short answers to common needs.
+
 ## Refresh something regularly
 
 ```qml
@@ -10,39 +12,14 @@ Timer {
 }
 ```
 
-## Fetch data, and survive being offline
-
-Keep the last answer, and say when it's from. Needs `network:api.example.com`.
+## A click that does something instead of opening the panel
 
 ```qml
-property var report: Api.Storage.get("report", null)
-property string problem: ""
-
-function load() {
-    Api.Dock.fetchJson("https://api.example.com/now", data => {
-        problem = "";
-        report = { data: data, at: Date.now() };
-        Api.Storage.set("report", report);
-    }, why => problem = why);
-}
+opensPanel: false
+onClicked: toggle()
+actions: [{ id: "more", text: "Show more" }]
+onActionTriggered: id => openPanel()
 ```
-
-## Send data
-
-```qml
-function save(text) {
-    const request = new XMLHttpRequest();
-    request.open("POST", "https://api.example.com/notes");
-    request.setRequestHeader("Authorization", "Bearer " + prefs.token);
-    request.setRequestHeader("Content-Type", "application/json");
-    request.onreadystatechange = () => {
-        if (request.readyState === XMLHttpRequest.DONE) problem = request.status === 200 ? "" : "It wasn't saved";
-    };
-    request.send(JSON.stringify({ text: text }));
-}
-```
-
-Ask for `token` with a preference of type `password`. Never put your own key in the code: everyone can read it.
 
 ## A timer that survives a restart
 
@@ -53,19 +30,27 @@ function start(minutes) { Api.Storage.set("end", Date.now() + minutes * 60000) }
 readonly property real left: Math.max(0, end - now)
 ```
 
-## A text box in a panel
+## Count something per day
 
 ```qml
-Api.Panel {
-    takesKeyboard: true
-    implicitWidth: 240; implicitHeight: 32
-    Api.InputField {
-        width: parent.width
-        placeholder: "Add a task"
-        Component.onCompleted: focusInput()
-        onAccepted: { /* … */ text = "" }
-    }
+function add() {
+    const today = new Date().toDateString(), last = Api.Storage.get("done", { day: today, count: 0 });
+    Api.Storage.set("done", { day: today, count: last.day === today ? last.count + 1 : 1 });
 }
+```
+
+## Turn the wheel to change a value
+
+```qml
+onScrolled: step => Api.Storage.set("level", Math.max(0, Math.min(10, level + step)))
+```
+
+## Different clicks in one wide tile
+
+`clicked` tells you where, measured from the tile's top left corner:
+
+```qml
+onClicked: x => x > width / 2 ? next() : playPause()
 ```
 
 ## A tile that changes with the edge
@@ -75,13 +60,32 @@ Row { visible: !widget.vertical /* the wide layout */ }
 Column { visible: widget.vertical /* the narrow one */ }
 ```
 
-## A click that does something instead of opening the panel
+## Show progress on the tile
 
 ```qml
-opensPanel: false
-onClicked: toggle()
-actions: [{ id: "more", text: "Show more" }]
-onActionTriggered: id => openPanel()
+progress: total > 0 ? done / total : -1   // below 0 hides the bar
+badge: waiting                            // 0 hides the number
+```
+
+## Open a page
+
+Needs `links`. It only works right after a click or a key press.
+
+```qml
+Api.PushButton { text: "Open in the browser"; onClicked: Api.Dock.openLink(item.url) }
+```
+
+## Dates and times in the person's language
+
+```qml
+now.toLocaleDateString(Qt.locale(), "dddd")          // Monday, Montag, lundi
+now.toLocaleTimeString(Qt.locale(), Locale.ShortFormat)
+```
+
+## A different colour in each theme
+
+```qml
+color: Api.Theme.dark ? "#22315C" : "#4FA3E8"
 ```
 
 ## Your own font
@@ -101,6 +105,10 @@ import QtQuick.Effects
 MultiEffect { source: picture; anchors.fill: picture; blurEnabled: true; blur: 0.4 }
 ```
 
-## Learn from ours
+## See what's going on
 
-The widgets we made are in the same place as everyone's, with their code: open any of them in the [extensions folder]({{repo}}/tree/main/extensions). Weather shows fetching and storage, Focus timer shows a tile and a panel working together, and Aurora shows a moving shader.
+```qml
+console.log("loaded", JSON.stringify(report))
+```
+
+It shows up where `dock-ock ext dev` is running.

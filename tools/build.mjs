@@ -3,7 +3,7 @@
 //   index.json                     what the app reads
 //   packages/<id>-<version>.dockext  what it installs
 //   files/<id>/…                   icons and screenshots
-//   index.html, docs/…             the website
+//   everything else                the website, see site.mjs
 // Needs Qt's qsb tool for docks with a shader. Set QSB to its path if it isn't found.
 import fs from "node:fs";
 import path from "node:path";
@@ -11,8 +11,8 @@ import zlib from "node:zlib";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { marked } from "marked";
-import { check, describe, rules } from "./check.mjs";
+import { check, describe } from "./check.mjs";
+import { buildSite } from "./site.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const at = (...p) => path.join(root, ...p);
@@ -20,7 +20,6 @@ const dist = process.env.DIST || at("dist");
 const site = JSON.parse(fs.readFileSync(at("site/site.json"), "utf8"));
 const read = p => fs.readFileSync(p, "utf8");
 const write = (p, data) => { fs.mkdirSync(path.dirname(path.join(dist, p)), { recursive: true }); fs.writeFileSync(path.join(dist, p), data) };
-const escape = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const filesIn = dir => fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => path.relative(dir, path.join(e.parentPath, e.name))).sort();
 
 // A plain zip. The same files always give the same bytes, so an unchanged extension keeps its checksum.
@@ -89,48 +88,6 @@ for (const id of fs.readdirSync(at("extensions")).sort()) {
 write("index.json", JSON.stringify({ version: 1, extensions, withdrawn: JSON.parse(read(at("withdrawn.json"))) }));
 
 // ---- website ------------------------------------------------------------------------------------------------
-const table = (head, rows) => `| ${head.join(" | ")} |\n| ${head.map(() => "---").join(" | ")} |\n${rows.map(r => `| ${r.join(" | ")} |`).join("\n")}`;
-const names = JSON.parse(read(at("docs/dock-words.json")));
-const words = l => l.map(v => `\`${v}\``).join(", ");
-// Lists that the checker enforces come from rules.json, so the docs can't disagree with it.
-const fill = {
-    repo: site.repo, apiVersion: rules.apiVersion, categories: rules.categories.join(", "), fileTypes: rules.fileTypes.join(", "),
-    imports: words(rules.imports.filter(i => !["QtQuick", "DockOck.Api"].includes(i))),
-    "limits.megabytes": rules.limits.totalBytes / 1048576,
-    ...Object.fromEntries(Object.entries(rules.limits).map(([k, v]) => ["limits." + k, v])),
-    permissions: table(["Permission", "What it allows"], Object.entries(rules.permissions).map(([k, p]) => [`\`${k}${p.takesHost ? ":<site>" : ""}\``, p.takesHost ? "Connect to the sites you name" : p.detail])),
-    dockChoices: Object.entries(names.choices).map(([key, c]) => `### ${key}\n\n${c.about}\n\n${table(["Value", "What it looks like"], rules.dock[key].map((v, i) => [`\`${v}\`${i ? "" : " (normal)"}`, c.values[v] ?? missing(key + "." + v)]))}`).join("\n\n"),
-    dockNumbers: table(["Setting", "From", "To", "What it does"], Object.entries(rules.dock.numbers).map(([k, [a, b]]) => [`\`${k}\``, a, b, names.numbers[k] ?? missing(k)])),
-    dockSizes: table(["Setting", "From", "To", "What it does"], Object.entries(rules.dock.size).map(([k, [a, b]]) => [`\`${k}\``, a, b, names.size[k] ?? missing(k)]))
-};
-function missing(what) { throw new Error("docs/dock-words.json doesn't describe " + what) }
-
-const slug = s => s.toLowerCase().replace(/<[^>]+>|&\w+;/g, "").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "");
-marked.use({ renderer: {
-    heading({ tokens, depth }) { const html = this.parser.parseInline(tokens); return `<h${depth} id="${slug(html)}">${html}</h${depth}>\n` },
-    table(token) { const row = (cells, tag) => `<tr>${cells.map(c => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`).join("")}</tr>`; return `<div class="table"><table><thead>${row(token.header, "th")}</thead><tbody>${token.rows.map(r => row(r, "td")).join("")}</tbody></table></div>\n` },
-    link({ href, tokens }) { return `<a href="${escape(href.replace(/^([\w-]+)\.md(#.*)?$/, "$1.html$2"))}">${this.parser.parseInline(tokens)}</a>` }
-} });
-
-const layout = read(at("site/layout.html"));
-const page = (file, { title, description, body, kind }) => {
-    const up = "../".repeat(file.split("/").length - 1);
-    write(file, layout.replace(/\{\{(\w+)\}\}/g, (_, k) => ({ title: escape(title), description: escape(description), body, kind, up, repo: site.repo, issues: site.repo + "/issues", download: site.download ? `<a class="get" href="${escape(site.download)}">Get Dock-Ock</a>` : "" })[k] ?? ""));
-};
-const guides = site.docs.flatMap(g => g.pages);
-for (const name of guides) {
-    const text = read(at("docs", name + ".md")).replace(/\{\{([\w.]+)\}\}/g, (all, k) => fill[k] ?? missing(all));
-    for (const [, link] of text.matchAll(/\]\(([\w-]+)\.md/g)) if (!guides.includes(link)) throw new Error(`${name}.md links to ${link}.md, which isn't there`);
-    const title = /^# (.+)$/m.exec(text)[1], i = guides.indexOf(name), titleOf = n => /^# (.+)$/m.exec(read(at("docs", n + ".md")))[1];
-    const nav = site.docs.map(g => `<p>${escape(g.title)}</p><ul>${g.pages.map(p => `<li><a href="${p}.html"${p === name ? ' aria-current="page"' : ""}>${escape(titleOf(p))}</a></li>`).join("")}</ul>`).join("");
-    const next = guides[i + 1] ? `<a class="next" href="${guides[i + 1]}.html"><small>Next</small>${escape(titleOf(guides[i + 1]))}</a>` : "";
-    page(`docs/${name}.html`, { title: `${title} · Dock-Ock`, description: `${title}: how to make widgets and docks for Dock-Ock`, kind: "docs", body: `<nav class="side" aria-label="Guides"><details open><summary>Guides</summary>${nav}</details></nav><script>if (matchMedia("(max-width: 60rem)").matches) document.querySelector(".side details").open = false</script><article>${marked.parse(text)}${next}</article>` });
-}
-write("docs/index.html", read(path.join(dist, "docs", guides[0] + ".html")));
-
-const included = JSON.parse(read(at("site/included.json")));
-page("index.html", { title: "Dock-Ock Marketplace", description: "Widgets and docks for Dock-Ock, the dock for KDE Plasma that you can make your own", kind: "store", body: read(at("site/store.html")).replace("{{included}}", included.map(i => `<li><b>${escape(i.name)}</b> ${escape(i.description)}</li>`).join("")) });
-write("404.html", read(path.join(dist, "index.html")).replace(/<main[\s\S]*<\/main>/, '<main class="lost"><h1>This page isn’t here</h1><p><a href="./">Go to the marketplace</a></p></main>'));
-for (const f of filesIn(at("site/static"))) write(f, fs.readFileSync(at("site/static", f)));
+const pages = buildSite({ at, dist, read, write, zip, filesIn, extensions, site });
 write("rules.json", read(at("rules.json")));
-console.log(`${extensions.length} extensions, ${guides.length} guides → ${path.relative(process.cwd(), dist) || "."}`);
+console.log(`${extensions.length} extensions, ${pages} pages → ${path.relative(process.cwd(), dist) || "."}`);

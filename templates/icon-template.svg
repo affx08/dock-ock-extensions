@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Icon template for Dock-Ock. Draw inside the rounded square, then delete the layer called Guides. -->
+  <defs><linearGradient id="background" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C9CFF"/><stop offset="1" stop-color="#4A66E0"/></linearGradient></defs>
+  <g id="background-layer" inkscape:groupmode="layer" inkscape:label="Background"><rect x="16" y="16" width="224" height="224" rx="54" fill="url(#background)"/></g>
+  <g id="drawing" inkscape:groupmode="layer" inkscape:label="Your drawing"><circle cx="128" cy="128" r="52" fill="#FFFFFF"/></g>
+  <g id="guides" inkscape:groupmode="layer" inkscape:label="Guides" fill="none" stroke="#FF2D78" stroke-width="1" stroke-dasharray="4 4"><rect x="0.5" y="0.5" width="255" height="255"/><rect x="52" y="52" width="152" height="152" rx="24"/><path d="M128 0v256M0 128h256"/></g>
+</svg>

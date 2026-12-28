@@ -8,7 +8,7 @@ Run `dock-ock ext dev` first. Most answers are in what it prints.
 | The tile is a grey placeholder | Your code stopped with an error. Its tooltip and `ext dev` say what and where |
 | *drew nothing* from `ext shot` | The file didn't load, or everything in it has no size. Give your top item `anchors.fill: parent` |
 | *Cannot override FINAL property* | You named a property like one every item has, such as `left`, `top` or `scale`. Choose another name |
-| *module … is not installed* or *can't be imported* | Only the modules in [Tiles and panels](widgets.md) can be used |
+| *module … is not installed* or *can't be imported* | Only the modules in [the API overview](api.md) can be used |
 | A request fails at once | The site isn't in `permissions`. Write it exactly as it is in the address. If the site sends you on to another one, list that too |
 | `XMLHttpRequest` can't open my JSON file | Local files can't be read this way. Put the data in a `.js` file |
 | `openLink`, `launchApp` or `copy` does nothing | They only work just after a click or a key press |

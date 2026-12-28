@@ -1,22 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-up="{{up}}" data-repo="{{repo}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#CBBBFF">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{url}}share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{up}}dock-ock.png">
+<link rel="preload" href="{{up}}fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{up}}style.css">
+<script>try { const s = JSON.parse(localStorage.getItem("dock-ock.skin")); for (const k in s) document.documentElement.style.setProperty("--" + k, s[k]) } catch {}</script>
 </head>
-<body class="{{kind}}">
+<body data-page="{{page}}" class="{{kind}}">
 <a class="skip" href="#main">Skip to the content</a>
-<header>
-  <a class="brand" href="{{up}}./"><img src="{{up}}dock-ock.png" width="30" height="30" alt="">Dock-Ock</a>
-  <nav aria-label="Site"><a href="{{up}}./">Marketplace</a><a href="{{up}}docs/">Make your own</a><a href="{{repo}}">GitHub</a></nav>
+<canvas id="skin" aria-hidden="true" hidden></canvas>
+<header class="top">
+  <a class="brand" href="{{up}}./"><svg viewBox="0 0 764 516" aria-hidden="true"><use href="{{up}}ock.svg#body"/></svg>Dock-Ock</a>
+  <nav aria-label="Site"><a href="{{up}}marketplace/" data-for="marketplace">Marketplace</a><a href="{{up}}docs/" data-for="guides">Guides</a><a href="{{up}}builder/" data-for="builder">Dock builder</a></nav>
+  <button type="button" class="find" data-search aria-label="Search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>Search</span><kbd>/</kbd></button>
   {{download}}
 </header>
-<main id="main">{{body}}</main>
-<footer><p>Dock-Ock is a dock for KDE Plasma 6 on Wayland. Extensions belong to the people who made them.</p><p><a href="{{issues}}">Report a problem</a></p></footer>
+<main id="main">
+{{body}}
+</main>
+<footer class="foot">
+  <div>
+    <section><h2>Dock-Ock</h2><ul><li><a href="{{up}}./">Overview</a></li><li><a href="{{up}}marketplace/">Marketplace</a></li><li><a href="{{up}}builder/">Dock builder</a></li><li><a href="{{up}}docs/changelog.html">What’s new</a></li></ul></section>
+    <section><h2>Make</h2><ul><li><a href="{{up}}docs/first-widget.html">Your first widget</a></li><li><a href="{{up}}docs/first-dock.html">Your first dock</a></li><li><a href="{{up}}docs/api.html">API</a></li><li><a href="{{up}}docs/resources.html">Templates and files</a></li></ul></section>
+    <section><h2>Share</h2><ul><li><a href="{{up}}docs/prepare.html">Get it ready</a></li><li><a href="{{up}}docs/publish.html">Publishing</a></li><li><a href="{{up}}docs/review.html">How review works</a></li><li><a href="{{repo}}">Extensions on GitHub</a></li></ul></section>
+    <section><h2>Help</h2><ul><li><a href="{{up}}docs/questions.html">Questions</a></li><li><a href="{{up}}docs/troubleshooting.html">When something goes wrong</a></li><li><a href="{{issues}}">Report a problem</a></li></ul></section>
+  </div>
+  <p>Extensions belong to the people who made them. KDE and Plasma are trademarks of KDE e.V., which isn’t involved in Dock-Ock.</p>
+</footer>
+{{dock}}
+<dialog id="search" aria-label="Search"><input type="search" placeholder="Search guides and extensions" aria-label="Search guides and extensions" autocomplete="off"><ul></ul><p role="status"></p></dialog>
+<script type="module" src="{{up}}site.js"></script>
+{{scripts}}
 </body>
 </html>

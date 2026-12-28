@@ -25,7 +25,7 @@ These limits are enforced while it runs. They aren't only checked in review.
 - Open windows, or see what's on the screen
 - See your open windows, apps or what you type elsewhere
 - Read the clipboard
-- Load compiled code, or QML modules that aren't [on the list](widgets.md)
+- Load compiled code, or QML modules that aren't [on the list](api.md)
 
 Each extension runs in its own process with its own memory limit of 1 GB. If it stops answering, Dock-Ock restarts it. After three failed restarts it stays off and shows why.
 
