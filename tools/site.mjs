@@ -36,10 +36,10 @@ export function buildSite({ at, dist, read, write, zip, filesIn, extensions, sit
     const repo = site.repo, byId = Object.fromEntries(extensions.map(e => [e.id, e]));
     let pages = 0;
     const layout = read(at("site/layout.html"));
-    const page = (file, { title, description, body, kind = "", name = "", dock = true, scripts = [], up = "../".repeat(file.split("/").length - 1) }) => {
+    const page = (file, { title, description, body, kind = "", name = "", scripts = [], up = "../".repeat(file.split("/").length - 1) }) => {
         const values = {
             title: escape(title), description: escape(description), body, kind, page: name, up, repo, url: site.url, issues: repo + "/issues",
-            dock: dock ? '<div id="dock"></div>' : "", scripts: scripts.map(s => `<script type="module" src="${up}${s}"></script>`).join("\n"),
+            dock: '<div id="dock"></div>\n<button type="button" id="away"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="13" width="15" height="4.5" rx="1.6"/><path d="M6 4.5l4 4 4-4"/></svg><span>Hide dock</span></button>', scripts: scripts.map(s => `<script type="module" src="${up}${s}"></script>`).join("\n"),
             download: site.download ? `<a class="button" href="${escape(site.download)}">Get Dock-Ock</a>` : ""
         };
         write(file, layout.replace(/\{\{(\w+)\}\}/g, (_, k) => values[k] ?? ""));
@@ -101,7 +101,7 @@ Api.Widget {
     const home = {
         play: play.short, sample: figure(sample, "qml", "Tile.qml"), asks: `<ul>${asks(byId["dockock.weather"])}</ul>`,
         shelf: `<ul class="cards">${featured.map(e => card(e, "")).join("")}</ul>`,
-        get: (site.download ? `<a class="button" href="${escape(site.download)}">Get Dock-Ock</a> ` : "") + `<a class="button${site.download ? " quiet" : ""}" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/">Read the guides</a>` + (site.download ? "" : '<small>You can’t download Dock-Ock yet. The <a href="marketplace/">marketplace</a>, the <a href="docs/">guides</a> and the <a href="playground/">playground</a> are already open.</small>'),
+        get: (site.download ? `<a class="button" href="${escape(site.download)}">Get Dock-Ock</a> ` : "") + `<a class="button${site.download ? " quiet" : ""}" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/">Read the guides</a>` + `<small>${site.download ? "Runs" : "You can’t download Dock-Ock yet. It runs"} on <a href="docs/questions.html#which-linux-does-it-run-on">any Linux distribution</a> with KDE Plasma 6 and Wayland.</small>`,
         "cmd-new": figure("dock-ock ext new water-count", "sh"), "cmd-dev": figure("dock-ock ext dev water-count", "sh"), "cmd-check": figure("dock-ock ext check water-count", "sh")
     };
     page("index.html", {
@@ -213,7 +213,7 @@ ${prefs.length ? `<h2>What you can change</h2><ul class="plain">${prefs.map(p =>
         const contents = toc.length > 1 ? `<nav class="here" aria-label="On this page"><p>On this page</p>${toc.map(t => `<a href="#${t.id}"${t.depth > 2 ? ' class="sub"' : ""}>${t.html.replace(/<\/?a[^>]*>/g, "")}</a>`).join("")}</nav>` : "";
         const body = `<nav class="side" aria-label="Guides"><details open><summary>All guides</summary>${nav}</details></nav><script>if (matchMedia("(max-width: 64rem)").matches) document.querySelector(".side details").open = false</script>
 <div class="sheet"><article>${html.replace("</h1>\n", "</h1>\n" + before)}<nav class="steps-nav" aria-label="More guides">${step(i - 1, "Before this")}${step(i + 1, "Next")}</nav><p class="edit">Something wrong or unclear? <a href="${repo}/edit/main/docs/${name}.md">Suggest a change to this page</a></p></article>${contents}</div>`;
-        const options = { title: `${titles[name]} · Dock-Ock`, description, kind: "docs", name: "guides", dock: false, scripts: ["docs.js"], body };
+        const options = { title: `${titles[name]} · Dock-Ock`, description, kind: "docs", name: "guides", scripts: ["docs.js"], body };
         page(`docs/${name}.html`, options);
         if (!i) page("docs/index.html", options);
         search.push({ title: titles[name], page: titles[name], text: description, url: `docs/${name}.html`, first: i < 3 });

@@ -25,7 +25,7 @@ if (whole) {
         Sizes: fields(["icon", "magnified", "padding", "spacing", "edgeGap"].map(size)),
         "In the dock": `<fieldset class="chips"><legend>Side of the screen</legend>${["left", "bottom", "right"].map(e => `<label><input type="radio" name="p-edge" data-edge value="${e}"${e === "bottom" ? " checked" : ""}><span>${say("", e)}</span></label>`).join("")}</fieldset>
             <fieldset class="chips things"><legend>What’s in it</legend>${things.map(i => `<label><input type="checkbox" data-thing value="${i.id}"><span>${i.name}</span></label>`).join("")}</fieldset>
-            <label class="switch"><input type="checkbox" role="switch" data-hide><span>Hide until you reach for the edge</span></label>`
+            <label class="switch"><input type="checkbox" role="switch" data-hide><span>Slide away until you reach for the edge</span></label>`
     };
     find(".tabs").innerHTML = Object.keys(parts).map((name, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="part-${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${name}</button>`).join("");
     find(".controls").innerHTML = Object.values(parts).map((html, i) => `<div role="tabpanel" id="part-${i}" aria-labelledby="tab-${i}"${i ? " hidden" : ""}>${html}</div>`).join("");
@@ -97,6 +97,7 @@ function remember(key) {   // dragging one slider is one step back
 }
 const mine = () => ({ id: "mine", name: "Your dock", style, ...(style.shader && shader && { shader }) });
 function apply(from) {
+    dock.putAway(false);   // you want to see what you change
     dock.setStyle(style, { shader: style.shader && dock.shaderSource });
     show();
     clearTimeout(waiting);
@@ -118,6 +119,7 @@ box.addEventListener("input", e => {
     if (whole) demo[key]?.();   // you can't see these two unless something happens
 });
 box.addEventListener("change", e => {
+    dock.putAway(false);
     const t = e.target;
     if (t.dataset.edge !== undefined) { dock.setEdge(t.value); document.body.dataset.edge = t.value }
     if (t.dataset.thing !== undefined) dock.choose([...box.querySelectorAll("[data-thing]:checked")].map(c => c.value));

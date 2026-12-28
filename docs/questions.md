@@ -4,9 +4,13 @@
 
 No. The extensions, these guides and the marketplace's tools are, and they're [on GitHub]({{repo}}).
 
-## Where does it run?
+## Which Linux does it run on?
 
-On KDE Plasma 6 with Wayland. It doesn't run on X11, GNOME, Windows or macOS.
+What counts is the desktop, not the distribution. Dock-Ock is made for **KDE Plasma 6 with Wayland**, and any distribution can have that: Fedora KDE, Kubuntu, KDE neon, Arch, openSUSE and others.
+
+It doesn't run on other desktops, such as GNOME, Cinnamon or Xfce, because it asks Plasma for your windows and their live pictures. It also doesn't run on X11, Windows or macOS.
+
+To see what you have, open **System Settings** and choose **About this System**.
 
 ## Can I use it already?
 

@@ -22,12 +22,12 @@ export function skinFor(style) {
 }
 
 const best = (on, ...from) => from.sort((a, b) => contrast(b, on) - contrast(a, on))[0];
-function paint({ ground, ink, pop }) {
-    const vars = { ground, ink, pop, "on-pop": best(pop, ink, ground, "#FFFFFF", "#000000") };
+function paint({ ground, ink, pop, ...more }) {
+    const vars = { ground, ink, pop, "on-pop": best(pop, ink, ground, "#FFFFFF", "#000000"), block: more.block ?? "initial", "on-block": more["on-block"] ?? "initial" };
     for (const [k, v] of Object.entries(vars)) root.style.setProperty("--" + k, v);
-    root.dataset.scheme = luminance(ground) < 0.18 ? "dark" : "light";
+    const scheme = root.dataset.scheme = luminance(ground) < 0.18 ? "dark" : "light";
     document.querySelector('meta[name="theme-color"]').content = ground;
-    store.set("skin", vars);
+    store.set("colours", { ...vars, scheme });
 }
 
 // The change of skin: spots of the new colour open up around the pointer until they meet, the way an
@@ -56,11 +56,11 @@ function change(skin, from) {
 
 // ---- the dock --------------------------------------------------------------------------------------------
 export let dock = null;
-export const chosen = () => store.get("dock") ?? docks[0];
+export const chosen = () => store.get("look") ?? docks[0];
 export async function wear(choice, from) {
     const skin = choice.skin ?? skinFor(choice.style);
     change(skin, from);
-    store.set("dock", { ...choice, skin });
+    store.set("look", { ...choice, skin });
     await dress(choice, skin);
     document.dispatchEvent(new CustomEvent("dockchange", { detail: choice }));
 }
@@ -92,6 +92,18 @@ if (stage) {
     const seen = window.visualViewport, lift = () => { const under = innerHeight - seen.height - seen.offsetTop; stage.style.bottom = seen.scale === 1 && under > 120 ? under + "px" : "" };
     seen?.addEventListener("resize", lift); seen?.addEventListener("scroll", lift);
     small.addEventListener("change", dock.restore);
+
+    // One button, in the same corner of every page, puts the dock away and brings it back. The next page remembers.
+    const button = document.getElementById("away");
+    dock.putAway = away => {
+        if (away) dock.close();
+        root.classList.toggle("away", away);
+        stage.inert = away;
+        button.querySelector("span").textContent = button.title = away ? "Show dock" : "Hide dock";
+        store.set("away", away);
+    };
+    dock.putAway(root.classList.contains("away"));
+    button.addEventListener("click", () => dock.putAway(!root.classList.contains("away")));
 }
 
 // ---- search ------------------------------------------------------------------------------------------------

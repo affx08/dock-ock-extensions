@@ -1,7 +1,8 @@
 // The ten docks that come with Dock-Ock, written the way an extension.json describes a dock, and the
-// colours this website wears with each of them.
+// colours this website wears with each of them. The first is how the website looks at first: the
+// colours of the logo and the app. `block` is for the one large area that stands out.
 export const docks = [
-    { id: "glass", name: "Glass", about: "Frosted glass with light that follows the pointer", skin: { ground: "#CBBBFF", ink: "#22123F", pop: "#BFFB05" },
+    { id: "glass", name: "Glass", about: "Frosted glass with light that follows the pointer", skin: { ground: "#081310", ink: "#EEF9F5", pop: "#BFFB05", block: "#BFFB05", "on-block": "#081310" },
       style: { size: { icon: 52, magnified: 92, padding: 6, spacing: 5, edgeGap: 6, roundness: 0.32 } } },
     { id: "islands", name: "Islands", about: "Each group of icons floats on its own piece of glass", skin: { ground: "#7FD0FF", ink: "#062440", pop: "#FFE45C" },
       style: { shape: "islands", hover: "lift", indicator: "bar", launch: "pulse", size: { icon: 48, padding: 7, spacing: 6, edgeGap: 10, roundness: 0.42 } } },

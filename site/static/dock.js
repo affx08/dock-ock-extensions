@@ -138,7 +138,9 @@ export class Dock {
         const total = this.items.reduce((sum, i, n) => sum + length(i) + (n ? s.size.spacing : 0), 0);
         const flush = s.shape === "bar" || s.shape === "notch";
         const across = this.vertical ? this.root.clientWidth : this.root.clientHeight;
-        const fit = Math.min(this.whole && across < 480 && !this.vertical ? 0.72 : 1, (long - 24) / (total + 2 * s.size.padding + (s.shape === "notch" ? 36 : 0)));
+        // The corner stays free for the button that puts the dock away. On a phone that button is above the dock.
+        const free = !this.whole ? 24 : this.vertical ? 128 : long > 1120 ? 272 : long > 700 ? 128 : 24;
+        const fit = Math.min(this.whole && across < 480 && !this.vertical ? 0.72 : 1, (long - free) / (total + 2 * s.size.padding + (s.shape === "notch" ? 36 : 0)));
         const icon = s.size.icon * fit, gap = s.size.spacing * fit, pad = s.size.padding * fit;
         let at = (long - total * fit) / 2;
         for (const i of this.items) { i.rest = at; i.len = length(i) * fit; at += i.len + gap }

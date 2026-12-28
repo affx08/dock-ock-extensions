@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-up="{{up}}" data-repo="{{repo}}">
+<html lang="en" data-scheme="dark" data-up="{{up}}" data-repo="{{repo}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
-<meta name="theme-color" content="#CBBBFF">
+<meta name="theme-color" content="#081310">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
 <meta property="og:image" content="{{url}}share.png">
@@ -13,7 +13,7 @@
 <link rel="icon" href="{{up}}dock-ock.png">
 <link rel="preload" href="{{up}}fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{up}}style.css">
-<script>try { const s = JSON.parse(localStorage.getItem("dock-ock.skin")); for (const k in s) document.documentElement.style.setProperty("--" + k, s[k]) } catch {}</script>
+<script>try { const r = document.documentElement, { scheme, ...s } = JSON.parse(localStorage.getItem("dock-ock.colours")) ?? {}; for (const k in s) r.style.setProperty("--" + k, s[k]); if (scheme) r.dataset.scheme = scheme; if (localStorage.getItem("dock-ock.away") === "true") r.classList.add("away") } catch {}</script>
 </head>
 <body data-page="{{page}}" class="{{kind}}">
 <a class="skip" href="#main">Skip to the content</a>

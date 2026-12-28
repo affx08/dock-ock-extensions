@@ -48,6 +48,7 @@ openers.forEach(b => {
     b.dataset.panel = "";
     b.addEventListener("click", () => {
         const id = b.dataset.open;
+        dock.putAway(false);
         if (dock.opened?.item.id === id) return dock.close();
         if (!dock.items.some(i => i.id === id)) { dock.choose([...dock.items.map(i => i.id), id]) }
         dock.open(id, { focus: b.matches(":focus-visible") });
@@ -56,4 +57,4 @@ openers.forEach(b => {
 dock.onopen = id => openers.forEach(b => b.setAttribute("aria-pressed", b.dataset.open === id));
 dock.onclose = () => openers.forEach(b => b.setAttribute("aria-pressed", "false"));
 document.querySelectorAll('[name="edge"]').forEach(r => r.addEventListener("change", () => { dock.setEdge(r.value); document.body.dataset.edge = r.value }));
-document.getElementById("hide").addEventListener("change", e => { dock.hide = e.target.checked; dock.wake() });
+
