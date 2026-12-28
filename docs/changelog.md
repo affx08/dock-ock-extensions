@@ -14,3 +14,5 @@ What changed in the API and in the marketplace. New at the top.
 **The marketplace.** Ten extensions to begin with, six widgets and four docks. Submissions go through [GitHub](publish.md).
 
 **The website.** Docks can be tried on right here, and the [playground](../playground/) writes the style for you.
+
+**The guides** now start from nothing: [Get set up](setup.md), [QML from zero](qml.md), and first steps for a [dock](first-dock.md) and a [widget](first-widget.md) with pictures of what you should see.

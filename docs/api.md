@@ -1,5 +1,7 @@
 # API overview
 
+API is short for everything you can use in your code that Dock-Ock gives you: parts to draw with, colours, storage, and ways to ask for things. These pages are for looking things up. To learn how to use them, begin with [your first widget](first-widget.md).
+
 Everything Dock-Ock offers to widgets is in one module. Start each file with it:
 
 ```qml
@@ -26,13 +28,9 @@ You can also import {{imports}}.
 
 If you use something without its permission, nothing happens and `dock-ock ext dev` prints a hint. `dock-ock ext check` finds it as well.
 
-## New to QML?
+## Which import for what
 
-Qt's [introduction to QML](https://doc.qt.io/qt-6/qmlapplications.html) covers the basics in an hour or so. You need to know three things to begin:
-
-- Items sit inside items: `Rectangle { Text { } }`.
-- `width: parent.width / 2` isn't an instruction but a rule. It stays true when the parent changes.
-- `onClicked: count += 1` runs JavaScript when something happens.
+Parts that begin with `Api.` come from Dock-Ock and are described here. Others, such as `Rectangle`, `Text`, `Row` and `Timer`, come from Qt. [QML from zero](qml.md) introduces the ones you'll use most, and [Qt's reference](https://doc.qt.io/qt-6/qmltypes.html) has them all.
 
 ## Version
 

@@ -2,6 +2,8 @@
 
 A tile is about as big as a thumbnail and is looked at hundreds of times a day. This page is about drawing one that stays sharp, at every size and on every side of the screen.
 
+The pieces of code here go inside `Api.Widget { }` in your `Tile.qml`. They use the name `widget`, so the first line in there has to be `id: widget`.
+
 ## Start from `size`
 
 `widget.size` is the length of the tile's shorter side. People choose their own icon size, from {{size.icon}} pixels, and icons can grow under the pointer. So nothing in a tile should have a fixed number:

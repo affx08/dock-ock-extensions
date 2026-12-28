@@ -1,0 +1,24 @@
+{
+  "id": "yourname.water-count",
+  "name": "Water count",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "Counts the glasses of water you drink",
+  "author": { "name": "Your name" },
+  "license": "MIT",
+  "category": "Other",
+  "icon": "icon.png",
+  "permissions": [],
+  "widgets": [
+    {
+      "id": "water-count",
+      "name": "Water count",
+      "tile": "Tile.qml",
+      "panel": "Panel.qml",
+      "preferences": [
+        { "key": "step", "title": "Count by", "type": "number", "default": 1 },
+        { "key": "goal", "title": "Glasses a day", "type": "number", "default": 8 }
+      ]
+    }
+  ]
+}

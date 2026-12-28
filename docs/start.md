@@ -1,33 +1,49 @@
 # Make something for Dock-Ock
 
+Anyone can add to Dock-Ock, also if you've never written code. These guides start from nothing and take you, one step at a time, to something other people can install.
+
 You can make two things:
 
-- **A widget** lives in the dock: a small tile, with a panel that rises from it if you want one. You write it in QML, and it can look like anything.
-- **A dock** changes how the whole dock looks and moves. You describe it in a settings file. No code is needed, though you can add a shader.
+- **A dock** changes how the whole dock looks and moves. You describe it with words like `"shape": "islands"`. There's no code in it.
+- **A widget** is a small tile in the dock, such as a timer or the weather. It can open a panel when you click it. You write it in QML, a language made for describing what's on a screen.
 
-Both are folders with an `extension.json` inside. One folder can hold several widgets and docks.
+Either one is a folder with a few text files in it. That folder is called an **extension**.
 
-{{links:first-widget|Fifteen minutes with a text editor;first-dock|No code, or just a little;resources|Starter folders, icon template, checklists;api|Everything a widget can read and do}}
+{{notyet}}
 
-## What you need
+## Where to begin
 
-- Dock-Ock, running on KDE Plasma 6 with Wayland
-- A text editor
-- A GitHub account, when you want to publish
+Follow these in order. Skip what you already know.
 
-You don't need Dock-Ock's source code, a compiler, or Qt's developer tools. Shaders are the one exception: they need Qt's `qsb` tool, and [Shaders for docks](dock-shaders.md) says how to get it.
+1. [Get set up](setup.md). A text editor, a terminal, and the few commands you need.
+2. [Your first dock](first-dock.md). Change words in a file and watch your dock change.
+3. [QML from zero](qml.md). The bit of code that widgets need, explained from the first line.
+4. [Your first widget](first-widget.md). Count your glasses of water, with a ring that fills up.
+5. [Get it ready](prepare.md) and [publish it](publish.md), so others can use it.
 
-## How it goes
+If you've written JavaScript or QML before, go from step 1 to step 4.
 
-1. Create a folder with `dock-ock ext new`.
-2. Run it in your own dock with `dock-ock ext dev`. It reloads when you save a file.
-3. Check it with `dock-ock ext check`.
-4. Send it in. We run it, look at it, and tell you what we think. Once it's approved, it appears in everyone's marketplace.
+## How the work goes
 
-## Good to know
+It's always the same four steps, for a dock and for a widget:
 
-- Every extension runs in its own closed-off process. If yours crashes, the dock carries on and restarts it.
-- A widget can't read files, start programs or go online unless it says so in `extension.json`, and people see that list before they install. [Permissions](permissions.md) has the details.
-- Your extension stays yours. You choose its license.
+| Step | What you type | What happens |
+| --- | --- | --- |
+| Start | `dock-ock ext new water-count` | You get a folder with something small that already works |
+| Try | `dock-ock ext dev water-count` | It runs in your own dock, and changes each time you save |
+| Check | `dock-ock ext check water-count` | Dock-Ock tells you what still has to be fixed |
+| Share | | You send it to us. We try it, read it and answer you. Then it's in the [marketplace](../marketplace/) |
 
-If you've never written QML, begin with a dock. If you've written any JavaScript, begin with a widget: QML will look familiar within minutes.
+## What you can't break
+
+- Trying things out is safe. Your work leaves the dock when you stop, and the dock goes back to how it was.
+- Every extension runs on its own, apart from everything else. If yours crashes, the dock carries on.
+- A widget can't read files, start programs or go online unless it says so, and people see that before they install it. [Permissions](permissions.md) has the details.
+
+What you make stays yours. You choose its license, which says what others may do with it.
+
+## Find your way
+
+{{links:drawing|Make widgets: one guide for each thing you may want to do;example-note|Learn from examples: real widgets, explained piece by piece;api|Look it up: everything a widget can read and do;troubleshooting|Help: when something goes wrong}}
+
+Press `/` on any page to search.

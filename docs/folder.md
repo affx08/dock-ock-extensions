@@ -1,6 +1,8 @@
 # What's in the folder
 
-An extension is one folder. Only `extension.json` has a fixed name and place. The rest is up to you, as long as `extension.json` says where it is.
+An extension is one folder. You don't need most of what's below: `dock-ock ext new` gives you the files to start with, and you add others when you want them.
+
+Only `extension.json` has a fixed name and place. The rest is up to you, as long as `extension.json` says where it is.
 
 ```
 water-count/
@@ -30,7 +32,7 @@ water-count/
 
 ## Your own components
 
-Another `.qml` file in the same folder is a component. `Bar.qml` is used as `Bar { }`, and you give it properties like any other item:
+When a file gets long, or you need the same thing twice, move that part into a file of its own. This is called a component. Its name has to start with a capital letter. `Bar.qml` is used as `Bar { }`, and you give it properties like any other item:
 
 ```qml
 // Bar.qml
@@ -48,7 +50,7 @@ Rectangle {
 
 ## Plain functions
 
-Put them in a `.js` file that starts with `.pragma library`:
+Sums and other work that has nothing to do with drawing can live apart from it. Put them in a `.js` file that starts with `.pragma library`:
 
 ```js
 .pragma library

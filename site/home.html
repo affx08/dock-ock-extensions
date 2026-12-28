@@ -1,13 +1,13 @@
 <section class="hero">
   <svg class="ock" viewBox="0 0 764 516" aria-hidden="true"><use class="body" href="ock.svg#body"/><use class="eyes" href="ock.svg#eyes"/></svg>
   <h1 class="stretch"><span>The dock that</span> <span>changes its skin</span></h1>
-  <p class="lead">A dock for KDE Plasma that you can shape, dress and fill with widgets other people made. The one at the bottom of this page works, so go ahead and use it.</p>
+  <p class="lead">A dock for KDE Plasma that you can shape, dress and fill with <a href="marketplace/">widgets other people made</a>. The one at the bottom of this page works, so go ahead and use it.</p>
   <fieldset class="picker"><legend class="skip">Pick a dock</legend><div class="scroll"></div><p id="about-dock" aria-live="polite"></p></fieldset>
   <p class="go">{{get}}</p>
 </section>
 
 <section class="band mix">
-  <header><h2>Or grow your own</h2><p>Six shapes, seven materials, seven ways to answer the pointer. Turn anything and watch the dock below. The playground has colours, sizes and much more, and the app goes further still.</p></header>
+  <header><h2>Or grow your own</h2><p>Six shapes, seven materials, seven ways to answer the pointer. Turn anything and watch the dock below. The <a href="playground/">playground</a> has colours, sizes and much more, and the <a href="playground/#app">app goes further still</a>.</p></header>
   {{play}}
 </section>
 
@@ -22,6 +22,7 @@
     <li><button type="button" data-open="folder" aria-pressed="false">Folder</button><p>Fans out its newest files. These three are templates you can keep</p></li>
     <li><button type="button" data-open="applications" aria-pressed="false">Applications</button><p>Type a few letters and press Enter</p></li>
   </ul>
+  <p class="after">There are more in the <a href="marketplace/">marketplace</a>. If yours is missing, <a href="docs/first-widget.html">make it</a>.</p>
 </section>
 
 <section class="band manners">
@@ -42,40 +43,48 @@
 </section>
 
 <section class="band shelf">
-  <header><h2>Try on somebody else’s</h2><p>The marketplace holds widgets and docks you add with one click from the app’s settings. Docks can be tried right here.</p></header>
+  <header><h2>Try on somebody else’s</h2><p>The <a href="marketplace/">marketplace</a> holds widgets and docks you add with one click from the app’s settings. Docks can be tried right here.</p></header>
   {{shelf}}
-  <p><a class="button" href="marketplace/">Browse the marketplace</a></p>
+  <p><a class="button" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/first-dock.html">Make your own dock</a></p>
 </section>
 
 <section class="full"><div class="band make">
-  <header><h2>Make one yourself</h2><p>A widget is a folder with a picture, a list of what it needs, and a little QML. This is a whole tile: it counts the glasses of water you drink, and remembers.</p></header>
+  <header><h2>Make one yourself</h2><p>A widget is a folder with a picture, a list of what it needs, and a little QML. This is a whole tile: it counts the glasses of water you drink, and remembers. Never written code? <a href="docs/start.html">The guides start from nothing</a>.</p></header>
   <div class="cols">
     {{sample}}
     <ol>
       <li><b>Start a folder</b>{{cmd-new}}</li>
       <li><b>See it in your own dock</b><p>It reloads each time you save.</p>{{cmd-dev}}</li>
-      <li><b>Check it</b><p>The same rules we use, before you send it.</p>{{cmd-check}}</li>
-      <li><b>Send it to us</b><p>Open a pull request. We run it, read it and answer you there.</p></li>
+      <li><b>Check it</b><p><a href="docs/rules.html">The same rules</a> we use, before you send it.</p>{{cmd-check}}</li>
+      <li><b>Send it to us</b><p>You can do it <a href="docs/publish.html">from your browser</a>. We run it, read it and answer you there.</p></li>
     </ol>
   </div>
-  <p><a class="button" href="docs/first-widget.html">Make your first widget</a> <a class="button quiet" href="docs/">Read the guides</a></p>
+  <h3>Where to begin</h3>
+  <ol class="path">
+    <li><a href="docs/setup.html">Get set up</a><p>An editor, a terminal and a few commands</p></li>
+    <li><a href="docs/first-dock.html">Your first dock</a><p>Change words in a file, no code</p></li>
+    <li><a href="docs/qml.html">QML from zero</a><p>The bit of code that widgets need</p></li>
+    <li><a href="docs/first-widget.html">Your first widget</a><p>Step by step, with pictures</p></li>
+    <li><a href="docs/publish.html">Publishing</a><p>Put it in the marketplace</p></li>
+  </ol>
+  <p><a class="button" href="docs/">Read the guides</a> <a class="button quiet" href="docs/api.html">Look something up in the API</a></p>
 </div></section>
 
 <section class="band safe">
   <header><h2>Strangers stay at arm’s length</h2><p>Widgets come from strangers, so Dock-Ock treats them that way.</p></header>
   <div class="cols">
     <ul class="facts">
-      <li><b>A person looks first.</b> Nothing reaches the marketplace until we’ve installed it, used it and read its code.</li>
+      <li><b>A person looks first.</b> Nothing reaches the marketplace until we’ve installed it, used it and read its code. <a href="docs/review.html">How review works</a></li>
       <li><b>Each one is on its own.</b> A widget runs in a closed-off process. It can’t see your files, your windows or what you type.</li>
-      <li><b>You see what it asks for.</b> Going online, reading the battery, sending a notification: it’s listed before you install, and again if an update wants more.</li>
+      <li><b>You see what it asks for.</b> Going online, reading the battery, sending a notification: it’s listed before you install, and again if an update wants more. <a href="docs/permissions.html">Every permission</a></li>
       <li><b>We can pull the plug.</b> If something turns out to be harmful, it stops running everywhere and you’re told why.</li>
     </ul>
-    <figure class="asks"><figcaption>What Weather asks for</figcaption>{{asks}}</figure>
+    <figure class="asks"><figcaption>What <a href="marketplace/dockock.weather.html">Weather</a> asks for</figcaption>{{asks}}</figure>
   </div>
 </section>
 
 <section class="last">
   <svg class="ock" viewBox="0 0 764 516" aria-hidden="true"><use class="body" href="ock.svg#body"/><use class="eyes" href="ock.svg#eyes"/></svg>
   <h2>What will yours look like?</h2>
-  <p class="go"><a class="button" href="playground/">Open the playground</a> <a class="button quiet" href="docs/first-dock.html">Make your first dock</a></p>
+  <p class="go"><a class="button" href="playground/">Open the playground</a> <a class="button quiet" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/">Read the guides</a></p>
 </section>

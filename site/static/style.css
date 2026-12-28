@@ -383,3 +383,11 @@ th { text-align: left; font-weight: 700 } th, td { padding: .6rem 1rem .6rem 0; 
 @media (max-height: 30rem) and (orientation: landscape) {
     body:has(#dock) { padding-bottom: 5.5rem } .hero { min-height: 0; --w: 42rem; --p: 6.5rem } h1.stretch { font-size: 3.2rem }
 }
+
+/* ---- finding the way: the path on the landing page, and pictures in the guides ---------------------------------- */
+.widgets .after { margin-top: 1.8rem; display: block } .widgets .after a { margin: 0; padding: 0 }
+.make h3 { font-size: 1.5rem; margin-top: 3.4rem }
+.make ol.path { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.6rem), 1fr)); gap: 1.6rem 1.5rem; margin: 1.3rem 0 2.6rem }
+.make .path li { margin: 0 } .make .path a { font: 700 1.16rem/1.3 var(--display) } .make .path p { margin: .3rem 0 0 }
+article .before { color: var(--quiet) }
+.shotpic img { height: auto } .shotpic img:not(.small) { max-width: 44rem } .shotpic .small { width: 6rem; border-radius: 0 }

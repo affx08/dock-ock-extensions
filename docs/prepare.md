@@ -1,6 +1,6 @@
 # Get it ready
 
-An hour spent here saves a round of review.
+What to do between *it works* and *other people can use it*. Take your time here, because it's what we look at in [review](review.md).
 
 ## Name and description
 
@@ -15,7 +15,17 @@ Draw your own, at 256 by 256 pixels. The [template](resources.md) shows the marg
 
 ## Screenshots
 
-Show the real thing in a real dock. `dock-ock ext shot` draws your tile and panel, and a picture of your screen works too.
+Show the real thing in a real dock.
+
+1. Take a picture of your screen with your widget or dock in it. On KDE Plasma, press the **Print** key.
+2. Make a folder called `screenshots` inside your extension, and save the picture there, for example as `dock.png`.
+3. Add it to `extension.json`, after `icon`:
+
+```json
+"screenshots": ["screenshots/dock.png"],
+```
+
+For a good one:
 
 - The first picture is the one in the list. Put the dock near the bottom, and the panel open if you have one.
 - About 1000 by 600 pixels is plenty.
@@ -35,10 +45,11 @@ Show the real thing in a real dock. `dock-ock ext shot` draws your tile and pane
 
 ## Tidy the folder
 
-- Remove what you don't use, `console.log` included
+- Remove what you don't use, `console.log` and the folder `shots` included
 - Leave out permissions you ended up not needing
 - Name things so a stranger can follow. We read your code, and so do people who want to learn from it
-- Set `license`, and credit what you didn't make
+- Set `license`. It says what others may do with your code. `MIT` means *nearly anything, as long as they mention you*, and it's a good choice if you're not sure
+- Say where pictures, fonts and code come from if you didn't make them
 
 Then run the check one last time, and go to [Publishing](publish.md).
 

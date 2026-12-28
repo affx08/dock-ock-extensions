@@ -29,7 +29,7 @@ npm run check
 npm run build     # makes dist/, which holds the website and what the app downloads
 ```
 
-To look at the website, serve `dist/` with any web server, such as `python3 -m http.server -d dist`. The list of guides is in `site/site.json`. `{{code:file|first line|last line}}` in a guide quotes a real extension, so examples stay in step with their code.
+To look at the website, serve `dist/` with any web server, such as `python3 -m http.server -d dist`. The list of guides is in `site/site.json`. `{{code:file|first line|last line}}` in a guide quotes a real extension, or the finished tutorial in `docs/examples/`, so examples stay in step with their code.
 
 ## Licenses
 

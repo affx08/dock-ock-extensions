@@ -8,6 +8,14 @@ No. The extensions, these guides and the marketplace's tools are, and they're [o
 
 On KDE Plasma 6 with Wayland. It doesn't run on X11, GNOME, Windows or macOS.
 
+## Can I use it already?
+
+{{canget}}
+
+## I've never written code. Can I make something?
+
+Yes. A [dock](first-dock.md) needs no code at all. For a widget, [QML from zero](qml.md) teaches you the little you need.
+
 ## Who can publish?
 
 Anyone with a GitHub account. Every extension goes through the same [review](review.md), ours included.

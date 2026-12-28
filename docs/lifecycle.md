@@ -1,10 +1,10 @@
 # When your code runs
 
-Knowing when tiles and panels come and go saves you from most surprises.
+A widget isn't always running, and its panel even less so. Knowing when they come and go explains most surprises, such as a value that's gone after you closed the panel.
 
 ## One process, shared
 
-Each extension has one process of its own. All its tiles and panels live in it, also when someone adds the same widget twice. They share one [storage](api-storage.md), but each copy has its own preferences and its own properties.
+Each extension runs as a small program of its own, a *process*. All its tiles and panels live in it, also when someone adds the same widget twice. They share one [storage](api-storage.md), but each copy has its own preferences and its own properties.
 
 The process ends about ten seconds after the last of its tiles has left the dock. If it never had one, it never starts: installing an extension runs none of its code.
 
@@ -25,7 +25,7 @@ A panel is created each time it opens and removed when it closes. Anything in it
 
 ## When nobody is looking
 
-`active` turns `false` while the dock can't be seen. Nothing is drawn then, but timers keep running, so stop the ones that only matter to the eye:
+`active` turns `false` while the dock can't be seen. Nothing is drawn then, but timers keep running, so stop the ones that only matter to the eye. In this example, `now` is a property of your widget, as in [QML from zero](qml.md):
 
 ```qml
 Timer { running: widget.active; interval: 1000; repeat: true; onTriggered: widget.now = new Date() }

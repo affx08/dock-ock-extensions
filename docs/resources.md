@@ -1,5 +1,7 @@
 # Templates and files
 
+Files to start from, sizes to stick to, and places to learn more.
+
 ## To download
 
 | File | What's in it |

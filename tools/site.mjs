@@ -101,7 +101,7 @@ Api.Widget {
     const home = {
         play: play.short, sample: figure(sample, "qml", "Tile.qml"), asks: `<ul>${asks(byId["dockock.weather"])}</ul>`,
         shelf: `<ul class="cards">${featured.map(e => card(e, "")).join("")}</ul>`,
-        get: (site.download ? `<a class="button" href="${escape(site.download)}">Get Dock-Ock</a> ` : "") + `<a class="button${site.download ? " quiet" : ""}" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/">Make your own</a>` + (site.download ? "" : "<small>You can’t download Dock-Ock yet. The marketplace and the guides are already open.</small>"),
+        get: (site.download ? `<a class="button" href="${escape(site.download)}">Get Dock-Ock</a> ` : "") + `<a class="button${site.download ? " quiet" : ""}" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/">Read the guides</a>` + (site.download ? "" : '<small>You can’t download Dock-Ock yet. The <a href="marketplace/">marketplace</a>, the <a href="docs/">guides</a> and the <a href="playground/">playground</a> are already open.</small>'),
         "cmd-new": figure("dock-ock ext new water-count", "sh"), "cmd-dev": figure("dock-ock ext dev water-count", "sh"), "cmd-check": figure("dock-ock ext check water-count", "sh")
     };
     page("index.html", {
@@ -153,15 +153,17 @@ ${prefs.length ? `<h2>What you can change</h2><ul class="plain">${prefs.map(p =>
         repo, apiVersion: rules.apiVersion, categories: rules.categories.join(", "), fileTypes: rules.fileTypes.join(", "),
         imports: list(rules.imports.filter(i => !["QtQuick", "DockOck.Api"].includes(i))), "limits.megabytes": rules.limits.totalBytes / 1048576, "size.icon": rules.dock.size.icon.join(" to "),
         ...Object.fromEntries(Object.entries(rules.limits).map(([k, v]) => ["limits." + k, v])),
+        notyet: site.download ? "" : "**Dock-Ock can’t be downloaded yet.** Until it can, you can read these guides, [download the starter files](resources.md) and design a dock in the [playground](../playground/). To run a widget, you need the app.",
+        canget: site.download ? `Yes. [Get Dock-Ock](${site.download}).` : "Not yet. The marketplace, these guides and the [playground](../playground/) are already open, so you can look around and try docks in your browser.",
         permissions: table(["Permission", "What it allows"], Object.entries(rules.permissions).map(([k, p]) => [`\`${k}${p.takesHost ? ":<site>" : ""}\``, p.takesHost ? "Connect to the sites you name" : p.detail])),
         codeRules: ["error", "warning"].map(level => `### ${level === "error" ? "Must fix" : "Advice"}\n\n${rules.code.filter(r => r.level === level).map(r => "- " + r.message.replace(/</g, "&lt;")).join("\n")}`).join("\n\n"),
         dockChoices: Object.entries(names.choices).map(([key, c]) => `### ${key}\n\n${c.about}\n\n${table(["Value", "What it looks like"], rules.dock[key].map((v, i) => [`\`${v}\`${i ? "" : " (normal)"}`, c.values[v] ?? missing(key + "." + v)]))}`).join("\n\n"),
         dockNumbers: table(["Setting", "From", "To", "What it does"], Object.entries(rules.dock.numbers).map(([k, [a, b]]) => [`\`${k}\``, a, b, names.numbers[k] ?? missing(k)])),
         dockSizes: table(["Setting", "From", "To", "What it does"], Object.entries(rules.dock.size).map(([k, [a, b]]) => [`\`${k}\``, a, b, names.size[k] ?? missing(k)]))
     };
-    // {{code:file|first line|last line}} quotes a real extension, so an example can't fall behind its code.
+    // {{code:file|first line|last line}} quotes a real extension or one in docs/examples, so an example can't fall behind its code.
     const quote = (file, from, to) => {
-        const lines = read(at("extensions", file)).split("\n"), a = lines.findIndex(l => l.includes(from)), exact = /^[\s^\]})]*,?$/.test(to), end = to.replace("^", "");
+        const lines = read(at(fs.existsSync(at("extensions", file)) ? "extensions" : "docs/examples", file)).split("\n"), a = lines.findIndex(l => l.includes(from)), exact = /^[\s^\]})]*,?$/.test(to), end = to.replace("^", "");
         const b = lines.findIndex((l, i) => i >= a && (exact ? l === end : l.includes(to)));
         if (a < 0 || b < 0) throw new Error(`docs: “${a < 0 ? from : to}” isn't in ${file}`);
         const part = lines.slice(a, b + 1), indent = Math.min(...part.filter(l => l.trim()).map(l => l.search(/\S/)));
@@ -184,7 +186,14 @@ ${prefs.length ? `<h2>What you can change</h2><ul class="plain">${prefs.map(p =>
         },
         table(token) { const names = token.header.map(c => plain(this.parser.parseInline(c.tokens))), row = (cells, tag) => `<tr>${cells.map((c, i) => `<${tag}${tag === "td" && i > 0 && cells.length > 2 ? ` data-name="${escape(names[i])}"` : ""}>${this.parser.parseInline(c.tokens)}</${tag}>`).join("")}</tr>`; return `<div class="table" tabindex="0"><table><thead>${row(token.header, "th")}</thead><tbody>${token.rows.map(r => row(r, "td")).join("")}</tbody></table></div>\n` },
         code({ text, lang = "" }) { const [kind, title] = lang.split(" "); return figure(text, kind, title) },
-        image({ href, text }) { const e = byId[href.slice(5)] ?? missing(href); return `<img src="../${e.screenshots[0]}" alt="${escape(text)}">` },
+        image({ href, text }) {
+            if (href.startsWith("pic:")) {
+                const file = `guides/${href.slice(4)}.png`, png = fs.readFileSync(at("site/static", file));
+                const [w, h] = [png.readUInt32BE(16) / 2, png.readUInt32BE(20) / 2];
+                return `<img src="../${file}" width="${w}" height="${h}" alt="${escape(text)}"${w < 200 ? ' class="small"' : ""}>`;
+            }
+            const e = byId[href.slice(5)] ?? missing(href); return `<img src="../${e.screenshots[0]}" alt="${escape(text)}">`;
+        },
         paragraph({ tokens }) { const html = this.parser.parseInline(tokens); return html.startsWith("<img") ? `<figure class="shotpic">${html}</figure>\n` : `<p>${html}</p>\n` },
         link({ href, tokens }) {
             const guide = /^([\w-]+)\.md(#.*)?$/.exec(href);
@@ -199,10 +208,11 @@ ${prefs.length ? `<h2>What you can change</h2><ul class="plain">${prefs.map(p =>
         if (html.includes("{{")) throw new Error(`${name}.md has something that wasn't filled in`);
         const group = site.docs.find(g => g.pages.includes(name)), description = plain((/<p>([\s\S]+?)<\/p>/.exec(html) ?? [])[1] ?? titles[name]).slice(0, 180);
         const nav = site.docs.map(g => `<p>${escape(g.title)}</p><ul>${g.pages.map(p => `<li><a href="${p}.html"${p === name ? ' aria-current="page"' : ""}>${escape(titles[p].replace("Example: ", ""))}</a></li>`).join("")}</ul>`).join("");
+        const before = group.before && name !== group.before ? `<p class="before">New to this? Do <a href="${group.before}.html">${escape(titles[group.before])}</a> first.</p>` : "";
         const step = (n, word) => guides[n] ? `<a href="${guides[n]}.html"><small>${word}</small><b>${escape(titles[guides[n]])}</b></a>` : "";
         const contents = toc.length > 1 ? `<nav class="here" aria-label="On this page"><p>On this page</p>${toc.map(t => `<a href="#${t.id}"${t.depth > 2 ? ' class="sub"' : ""}>${t.html.replace(/<\/?a[^>]*>/g, "")}</a>`).join("")}</nav>` : "";
         const body = `<nav class="side" aria-label="Guides"><details open><summary>All guides</summary>${nav}</details></nav><script>if (matchMedia("(max-width: 64rem)").matches) document.querySelector(".side details").open = false</script>
-<div class="sheet"><article>${html}<nav class="steps-nav" aria-label="More guides">${step(i - 1, "Before this")}${step(i + 1, "Next")}</nav><p class="edit">Something wrong or unclear? <a href="${repo}/edit/main/docs/${name}.md">Suggest a change to this page</a></p></article>${contents}</div>`;
+<div class="sheet"><article>${html.replace("</h1>\n", "</h1>\n" + before)}<nav class="steps-nav" aria-label="More guides">${step(i - 1, "Before this")}${step(i + 1, "Next")}</nav><p class="edit">Something wrong or unclear? <a href="${repo}/edit/main/docs/${name}.md">Suggest a change to this page</a></p></article>${contents}</div>`;
         const options = { title: `${titles[name]} · Dock-Ock`, description, kind: "docs", name: "guides", dock: false, scripts: ["docs.js"], body };
         page(`docs/${name}.html`, options);
         if (!i) page("docs/index.html", options);
@@ -214,7 +224,7 @@ ${prefs.length ? `<h2>What you can change</h2><ul class="plain">${prefs.map(p =>
     write("search.json", JSON.stringify(search));
 
     // For language models: the list of pages, and all guides in one file.
-    const text = name => source[name].replace(/\{\{links:([^}]+)\}\}/g, (_, t) => t.split(";").map(l => { const [n, about] = l.split("|"); return `- [${titles[n]}](${n}.md): ${about}` }).join("\n")).replace(/\{\{try:[^}]+\}\}\n*/g, "").replace(/!\[[^\]]*\]\(shot:[^)]+\)\n*/g, "").replace(/\]\(([\w-]+)\.md/g, `](${site.url}docs/$1.html`);
+    const text = name => source[name].replace(/\{\{links:([^}]+)\}\}/g, (_, t) => t.split(";").map(l => { const [n, about] = l.split("|"); return `- [${titles[n]}](${n}.md): ${about}` }).join("\n")).replace(/\{\{try:[^}]+\}\}\n*/g, "").replace(/!\[[^\]]*\]\((?:shot|pic):[^)]+\)\n*/g, "").replace(/\]\(([\w-]+)\.md/g, `](${site.url}docs/$1.html`);
     write("llms.txt", `# Dock-Ock\n\n> A dock for KDE Plasma 6. People make widgets in QML and dock styles in JSON, and share them in a marketplace.\n\nAll guides in one file: ${site.url}llms-full.txt\n\n${site.docs.map(g => `## ${g.title}\n\n${g.pages.map(p => `- [${titles[p]}](${site.url}docs/${p}.html)`).join("\n")}`).join("\n\n")}\n`);
     write("llms-full.txt", guides.map(text).join("\n\n---\n\n"));
 

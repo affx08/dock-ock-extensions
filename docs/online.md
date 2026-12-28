@@ -1,5 +1,7 @@
 # Use data from the internet
 
+Many services on the internet answer programs as well as people. You ask an address, and it sends back data instead of a page. Such a service is called a web API. The [weather example](example-weather.md) is a finished widget that uses one.
+
 ## 1. Ask for the site
 
 Name each site in `extension.json`, without `https://`. People see the list before they install.
@@ -14,6 +16,15 @@ Name each site in `extension.json`, without `https://`. People see the list befo
 Api.Dock.fetchJson("https://api.example.com/today",
     data => widget.today = data,
     why => widget.problem = why)
+```
+
+The first line is the address. The second runs when the answer is there, and `data` is what came back. The third runs when it didn't work, and `why` says what happened. The answer takes a moment, and your widget carries on in the meantime.
+
+Here, `today` and `problem` are two properties you add to your tile:
+
+```qml
+property var today: null
+property string problem: ""
 ```
 
 Do this in the tile. It's there all the time, while a panel comes and goes.

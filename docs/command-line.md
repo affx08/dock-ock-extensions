@@ -1,6 +1,8 @@
 # Command line
 
-All the tools come with Dock-Ock. Where a command takes a folder, leaving it out means the current one.
+All the tools come with Dock-Ock. You type them in a terminal, and [Get set up](setup.md) explains how.
+
+Words in `<these>` stand for something you fill in. What's in `[these]` can be left out: without a folder, a command uses the one you're in.
 
 ## dock-ock ext new
 

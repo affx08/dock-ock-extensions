@@ -1,6 +1,6 @@
 # Recipes
 
-Short answers to common needs.
+Short pieces of code for common needs. Unless it says otherwise, they go inside `Api.Widget { }` in `Tile.qml`, next to your other properties, and they use `id: widget`. Names like `load()` or `toggle()` stand for a function of your own.
 
 ## Refresh something regularly
 

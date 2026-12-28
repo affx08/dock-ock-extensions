@@ -1,6 +1,8 @@
 # extension.json
 
-Every extension has this file at the top of its folder.
+Every extension has this file at the top of its folder. It tells Dock-Ock what's inside. `dock-ock ext new` writes one for you, so you only change what you need.
+
+The file is written in JSON. Names and text go in double quotes, numbers and `true` or `false` don't. There's a comma between two entries and none after the last. A list goes in `[ ]`, and a group of fields in `{ }`.
 
 ```json
 {

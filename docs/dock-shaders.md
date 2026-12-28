@@ -2,6 +2,8 @@
 
 A shader draws the dock's surface: every pixel, as often as the screen refreshes. The dock still cuts it to shape and adds the border, glow and shadow.
 
+This is the hardest thing you can make here, and no dock needs one. It's written in GLSL, a language of its own. If you've never used it, start with the example below, change one number at a time, and read [The Book of Shaders](https://thebookofshaders.com/) alongside.
+
 ## What you need
 
 Dock-Ock compiles your shader with Qt's `qsb` tool. Install it once:

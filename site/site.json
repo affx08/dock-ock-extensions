@@ -4,47 +4,61 @@
   "download": "",
   "docs": [
     {
-      "title": "Begin",
+      "title": "Start here",
       "pages": [
         "start",
-        "first-widget",
+        "setup",
         "first-dock",
-        "folder",
-        "lifecycle",
-        "terms"
+        "qml",
+        "first-widget"
       ]
     },
     {
       "title": "Make widgets",
+      "before": "first-widget",
       "pages": [
         "drawing",
         "panels",
         "preferences",
         "online",
+        "folder",
+        "lifecycle",
+        "recipes",
         "design",
-        "performance",
-        "recipes"
+        "performance"
       ]
     },
     {
       "title": "Make docks",
+      "before": "first-dock",
       "pages": [
         "dock-styles",
         "dock-shaders"
       ]
     },
     {
-      "title": "Examples",
+      "title": "Learn from examples",
+      "before": "first-widget",
       "pages": [
+        "example-note",
         "example-timer",
         "example-weather",
-        "example-note",
         "example-load",
         "example-aurora"
       ]
     },
     {
-      "title": "API",
+      "title": "Publish",
+      "pages": [
+        "prepare",
+        "publish",
+        "review",
+        "versions"
+      ]
+    },
+    {
+      "title": "Look it up: the API",
+      "before": "first-widget",
       "pages": [
         "api",
         "api-widget",
@@ -58,29 +72,21 @@
       ]
     },
     {
-      "title": "Reference",
+      "title": "Look it up: files and rules",
       "pages": [
         "extension-json",
         "permissions",
         "command-line",
         "rules",
-        "versions"
-      ]
-    },
-    {
-      "title": "Share",
-      "pages": [
-        "prepare",
-        "publish",
-        "review"
+        "terms"
       ]
     },
     {
       "title": "Help",
       "pages": [
-        "resources",
         "troubleshooting",
         "questions",
+        "resources",
         "changelog"
       ]
     }

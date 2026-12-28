@@ -2,6 +2,8 @@
 
 A panel is what rises when someone clicks your tile. Give it one job, and let it close quickly.
 
+It's a file of its own, such as `Panel.qml`, named under `panel` in `extension.json`. Like every file, it begins with the two `import` lines from [your first widget](first-widget.md).
+
 ## Its size comes from what's in it
 
 Set `implicitWidth` and `implicitHeight`. Dock-Ock follows when they change, places the panel beside your tile, and draws glass behind it.
