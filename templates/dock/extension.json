@@ -1,0 +1,31 @@
+{
+  "id": "yourname.{{slug}}",
+  "name": "{{title}}",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "Describe your dock in one sentence",
+  "author": { "name": "Your name" },
+  "license": "MIT",
+  "category": "Docks",
+  "icon": "icon.png",
+  "docks": [
+    {
+      "id": "{{slug}}",
+      "name": "{{title}}",
+      "style": {
+        "shape": "islands",
+        "material": "solid",
+        "color": { "light": "#F4EDE4", "dark": "#2B2438" },
+        "color2": { "light": "#E9DCCB", "dark": "#1D1828" },
+        "opacity": 0.95,
+        "border": { "light": "#D8C7B0", "dark": "#4B3F63" },
+        "borderWidth": 1,
+        "hover": "lift",
+        "launch": "pulse",
+        "indicator": "bar",
+        "indicatorColor": "#FF8A5B",
+        "size": { "icon": 48, "padding": 8, "spacing": 6, "edgeGap": 10, "roundness": 0.4 }
+      }
+    }
+  ]
+}

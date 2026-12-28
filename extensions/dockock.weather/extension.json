@@ -1,0 +1,54 @@
+{
+  "id": "dockock.weather",
+  "name": "Weather",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "The weather now and for the next five days",
+  "author": {
+    "name": "Dock-Ock"
+  },
+  "license": "MIT",
+  "category": "Weather",
+  "icon": "icon.svg",
+  "screenshots": [
+    "screenshots/dock.png"
+  ],
+  "permissions": [
+    "network:api.open-meteo.com",
+    "network:geocoding-api.open-meteo.com",
+    "links"
+  ],
+  "widgets": [
+    {
+      "id": "weather",
+      "name": "Weather",
+      "tile": "Tile.qml",
+      "panel": "Panel.qml",
+      "preferences": [
+        {
+          "key": "place",
+          "title": "Town or city",
+          "type": "text",
+          "default": "",
+          "placeholder": "Lisbon"
+        },
+        {
+          "key": "unit",
+          "title": "Temperature in",
+          "type": "choice",
+          "default": "celsius",
+          "options": [
+            {
+              "value": "celsius",
+              "title": "Celsius"
+            },
+            {
+              "value": "fahrenheit",
+              "title": "Fahrenheit"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

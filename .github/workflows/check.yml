@@ -1,0 +1,45 @@
+name: Check a submission
+on: pull_request
+
+# Runs on other people's changes, so it gets no secrets, can write nothing, and never executes their files:
+# the tools come from the marketplace's own branch.
+permissions:
+  contents: read
+
+jobs:
+  extension:
+    name: Extension
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Get the marketplace
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: Get the submission
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          path: head
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - name: Check it
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          ROLE: ${{ github.event.pull_request.author_association }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git -C head fetch --quiet "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$BASE"
+          git -C head -c core.quotePath=false diff --name-only --no-renames "$BASE...HEAD" > changed.txt
+          trusted=""
+          case "$ROLE" in OWNER|MEMBER|COLLABORATOR) trusted="--trusted" ;; esac
+          status=0
+          node base/tools/check-pr.mjs --base base --head head --author "$AUTHOR" $trusted < changed.txt > report.md || status=$?
+          cat report.md | tee -a "$GITHUB_STEP_SUMMARY"
+          exit $status

@@ -1,0 +1,45 @@
+{
+  "id": "dockock.blueprint",
+  "name": "Blueprint",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "A drawing board with a grid and white lines",
+  "author": {
+    "name": "Dock-Ock"
+  },
+  "license": "MIT",
+  "category": "Docks",
+  "icon": "icon.svg",
+  "screenshots": [
+    "screenshots/dock.png"
+  ],
+  "permissions": [],
+  "docks": [
+    {
+      "id": "blueprint",
+      "name": "Blueprint",
+      "style": {
+        "shape": "bar",
+        "material": "solid",
+        "color": "#14438C",
+        "opacity": 1,
+        "borderWidth": 0,
+        "ink": "#E8F1FF",
+        "shader": "grid.frag",
+        "hover": "lift",
+        "launch": "bounce",
+        "indicator": "bar",
+        "iconShape": "square",
+        "iconBackground": "#FFFFFF22",
+        "iconScale": 0.76,
+        "size": {
+          "icon": 44,
+          "padding": 8,
+          "spacing": 10,
+          "edgeGap": 0,
+          "roundness": 0
+        }
+      }
+    }
+  ]
+}

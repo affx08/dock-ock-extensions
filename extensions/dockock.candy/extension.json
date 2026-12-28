@@ -1,0 +1,59 @@
+{
+  "id": "dockock.candy",
+  "name": "Candy",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "Pastel islands with round icons",
+  "author": {
+    "name": "Dock-Ock"
+  },
+  "license": "MIT",
+  "category": "Docks",
+  "icon": "icon.svg",
+  "screenshots": [
+    "screenshots/dock.png"
+  ],
+  "permissions": [],
+  "docks": [
+    {
+      "id": "candy",
+      "name": "Candy",
+      "style": {
+        "shape": "islands",
+        "material": "solid",
+        "color": {
+          "light": "#FFD9E8",
+          "dark": "#4A2C4F"
+        },
+        "color2": {
+          "light": "#D9E6FF",
+          "dark": "#2A3157"
+        },
+        "opacity": 0.96,
+        "border": {
+          "light": "#FFFFFFCC",
+          "dark": "#FFFFFF2E"
+        },
+        "borderWidth": 2,
+        "hover": "pop",
+        "launch": "spin",
+        "indicator": "dots",
+        "reveal": "grow",
+        "iconShape": "circle",
+        "iconBackground": {
+          "light": "#FFFFFF",
+          "dark": "#FFFFFF1F"
+        },
+        "iconScale": 0.68,
+        "indicatorColor": "#FF6FA5",
+        "size": {
+          "icon": 50,
+          "padding": 8,
+          "spacing": 6,
+          "edgeGap": 10,
+          "roundness": 0.5
+        }
+      }
+    }
+  ]
+}

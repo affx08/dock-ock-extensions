@@ -1,0 +1,35 @@
+{
+  "id": "dockock.load-graph",
+  "name": "Load graph",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "The last minute of processor load as a wide graph",
+  "author": {
+    "name": "Dock-Ock"
+  },
+  "license": "MIT",
+  "category": "System",
+  "icon": "icon.svg",
+  "screenshots": [
+    "screenshots/dock.png"
+  ],
+  "permissions": [
+    "system"
+  ],
+  "widgets": [
+    {
+      "id": "graph",
+      "name": "Load graph",
+      "tile": "Tile.qml",
+      "span": 2,
+      "preferences": [
+        {
+          "key": "memory",
+          "title": "Show memory too",
+          "type": "toggle",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

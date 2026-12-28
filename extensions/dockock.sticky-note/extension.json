@@ -1,0 +1,33 @@
+{
+  "id": "dockock.sticky-note",
+  "name": "Sticky note",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "A note that is always one click away",
+  "author": {
+    "name": "Dock-Ock"
+  },
+  "license": "MIT",
+  "category": "Productivity",
+  "icon": "icon.svg",
+  "screenshots": [
+    "screenshots/dock.png"
+  ],
+  "permissions": [],
+  "widgets": [
+    {
+      "id": "note",
+      "name": "Sticky note",
+      "tile": "Tile.qml",
+      "panel": "Panel.qml",
+      "preferences": [
+        {
+          "key": "paper",
+          "title": "Paper colour",
+          "type": "color",
+          "default": "#FFE58A"
+        }
+      ]
+    }
+  ]
+}

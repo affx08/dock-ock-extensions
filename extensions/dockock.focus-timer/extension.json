@@ -1,0 +1,47 @@
+{
+  "id": "dockock.focus-timer",
+  "name": "Focus timer",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "Work in blocks, with a break after each one",
+  "author": {
+    "name": "Dock-Ock"
+  },
+  "license": "MIT",
+  "category": "Productivity",
+  "icon": "icon.svg",
+  "screenshots": [
+    "screenshots/dock.png"
+  ],
+  "permissions": [
+    "notifications"
+  ],
+  "widgets": [
+    {
+      "id": "timer",
+      "name": "Focus timer",
+      "tile": "Tile.qml",
+      "panel": "Panel.qml",
+      "preferences": [
+        {
+          "key": "work",
+          "title": "Focus, in minutes",
+          "type": "number",
+          "default": 25
+        },
+        {
+          "key": "rest",
+          "title": "Break, in minutes",
+          "type": "number",
+          "default": 5
+        },
+        {
+          "key": "notify",
+          "title": "Tell me when a block ends",
+          "type": "toggle",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

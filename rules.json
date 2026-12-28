@@ -1,0 +1,65 @@
+{
+  "apiVersion": 1,
+  "idPattern": "^[a-z0-9][a-z0-9-]{1,38}\\.[a-z0-9][a-z0-9-]{1,38}$",
+  "partIdPattern": "^[a-z0-9][a-z0-9-]{0,38}$",
+  "versionPattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+  "hostPattern": "^(\\*|([a-z0-9-]+\\.)+[a-z]{2,})$",
+  "colorPattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+  "limits": {
+    "totalBytes": 8388608, "files": 300, "name": 40, "description": 140, "widgets": 10, "docks": 10,
+    "preferences": 20, "screenshots": 6, "iconBytes": 524288, "storageBytes": 1048576, "span": 4
+  },
+  "fileTypes": ["qml", "js", "json", "md", "txt", "png", "jpg", "jpeg", "webp", "svg", "ttf", "otf", "frag", "qsb"],
+  "bareFiles": ["LICENSE", "qmldir"],
+  "categories": ["Productivity", "Media", "System", "Weather", "Time", "Developer", "Fun", "Finance", "Communication", "Docks", "Other"],
+  "permissions": {
+    "network": { "title": "Use the internet", "detail": "Connect to: %1", "takesHost": true },
+    "system": { "title": "See system load", "detail": "Read processor, memory and battery levels" },
+    "media": { "title": "See and control what's playing", "detail": "Read the current track and press play, pause, next and previous" },
+    "notifications": { "title": "Send notifications", "detail": "Show desktop notifications" },
+    "links": { "title": "Open links", "detail": "Open web pages in your browser" },
+    "apps": { "title": "Open apps", "detail": "Start apps that are installed on this computer" },
+    "clipboard": { "title": "Copy to the clipboard", "detail": "Replace what's on your clipboard. It can't read the clipboard" }
+  },
+  "preferenceTypes": ["text", "password", "number", "toggle", "choice", "color"],
+  "imports": [
+    "QtQml", "QtQml.Models", "QtQml.WorkerScript", "QtQuick", "QtQuick.Layouts", "QtQuick.Shapes", "QtQuick.Effects", "QtQuick.Particles",
+    "QtQuick.Controls.Basic", "DockOck.Api"
+  ],
+  "dock": {
+    "shape": ["floating", "islands", "bar", "notch", "arc", "compact"],
+    "material": ["glass", "clear", "solid", "outline", "neon", "paper", "pixel"],
+    "hover": ["magnify", "lift", "wave", "tilt", "glow", "pop", "none"],
+    "launch": ["bounce", "pulse", "spin", "none"],
+    "reveal": ["slide", "fade", "grow"],
+    "iconShape": ["none", "circle", "squircle", "square", "hexagon"],
+    "indicator": ["dots", "bar", "glow", "number", "label", "none"],
+    "colors": ["color", "color2", "border", "glow", "ink", "iconBackground", "iconTint", "indicatorColor"],
+    "numbers": {
+      "opacity": [0, 1], "borderWidth": [0, 6], "glowSize": [0, 24], "shadow": [0, 1], "grain": [0, 1], "pixelSize": [1, 8],
+      "iconScale": [0.4, 1], "iconTintAmount": [0, 1], "iconSaturation": [-1, 1]
+    },
+    "size": {
+      "icon": [32, 96], "magnified": [40, 160], "padding": [2, 30], "spacing": [0, 30], "edgeGap": [0, 40], "roundness": [0, 0.5]
+    },
+    "files": ["shader", "texture"]
+  },
+  "code": [
+    { "id": "create-qml-object", "level": "error", "pattern": "createQmlObject", "message": "Qt.createQmlObject builds code from text, which can't be reviewed. Put the component in its own file." },
+    { "id": "eval", "level": "error", "pattern": "\\beval\\s*\\(|\\bnew\\s+Function\\b|\\bFunction\\s*\\(", "message": "Code can't be built from text (eval or Function)." },
+    { "id": "window", "level": "error", "pattern": "\\bWindow\\s*(\\{|\\.)|\\bApplicationWindow\\b", "message": "Extensions can't open or reach windows. Use a Panel." },
+    { "id": "open-url", "level": "error", "pattern": "openUrlExternally", "message": "Use Dock.openLink(url) with the \"links\" permission." },
+    { "id": "local-url", "level": "error", "pattern": "[\"'`](file|qrc|smb|ftp):", "message": "Extensions can't read files outside their own folder. Use a path relative to your file." },
+    { "id": "plain-http", "level": "warning", "pattern": "[\"'`]http://(?!www\\.w3\\.org)", "message": "Use https. Plain http is only possible with the \"network:*\" permission." },
+    { "id": "obfuscated", "level": "warning", "pattern": "(\\\\x[0-9a-fA-F]{2}){4}|(\\\\u00[0-9a-fA-F]{2}){4}|\\batob\\s*\\(|String\\.fromCharCode", "message": "This looks like hidden text. Write strings plainly so they can be reviewed." },
+    { "id": "computed-qt", "level": "warning", "pattern": "\\bQt\\s*\\[", "message": "Call Qt functions by name so they can be reviewed." },
+    { "id": "clipboard-read", "level": "warning", "pattern": "\\.paste\\s*\\(", "message": "Reading the clipboard from code isn't allowed. Let the person paste." },
+    { "id": "media-permission", "level": "error", "pattern": "\\bMedia\\.", "permission": "media", "message": "Media needs the \"media\" permission." },
+    { "id": "system-permission", "level": "error", "pattern": "\\bSystem\\.", "permission": "system", "message": "System needs the \"system\" permission." },
+    { "id": "notify-permission", "level": "error", "pattern": "\\bDock\\.notify\\b", "permission": "notifications", "message": "Dock.notify needs the \"notifications\" permission." },
+    { "id": "links-permission", "level": "error", "pattern": "\\bDock\\.openLink\\b", "permission": "links", "message": "Dock.openLink needs the \"links\" permission." },
+    { "id": "apps-permission", "level": "error", "pattern": "\\bDock\\.launchApp\\b", "permission": "apps", "message": "Dock.launchApp needs the \"apps\" permission." },
+    { "id": "copy-permission", "level": "error", "pattern": "\\bDock\\.copy\\b", "permission": "clipboard", "message": "Dock.copy needs the \"clipboard\" permission." },
+    { "id": "network-permission", "level": "error", "pattern": "\\bXMLHttpRequest\\b|\\bDock\\.fetch(Json)?\\b", "permission": "network", "message": "Going online needs a \"network:<host>\" permission for each site." }
+  ]
+}

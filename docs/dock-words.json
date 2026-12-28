@@ -1,0 +1,25 @@
+{
+  "choices": {
+    "shape": { "about": "The outline of the dock.", "values": {
+      "floating": "One rounded plate, a little away from the edge", "islands": "A separate plate for each group between separators", "bar": "Runs along the whole edge of the screen",
+      "notch": "Grows out of the edge of the screen, with curved shoulders", "arc": "A plate that curves upwards in the middle", "compact": "A small pill that opens when the pointer reaches it" } },
+    "material": { "about": "What the dock is made of.", "values": {
+      "glass": "Frosted glass, lit from above", "clear": "Clearer glass with only a hint of colour", "solid": "One colour, or two as a gradient", "outline": "Only a thin line",
+      "neon": "Dark, with a glowing edge", "paper": "Card with a fine grain", "pixel": "Large pixels, as in old games" } },
+    "hover": { "about": "What icons do when you point at them.", "values": {
+      "magnify": "They grow, and so do the ones beside them", "lift": "They rise", "wave": "They rise in a wave that follows the pointer", "tilt": "They lean", "glow": "A soft light appears behind them", "pop": "Only the one you point at grows", "none": "Nothing" } },
+    "launch": { "about": "What an icon does while its app is starting.", "values": { "bounce": "It bounces", "pulse": "It grows and shrinks gently", "spin": "It turns around", "none": "Nothing" } },
+    "reveal": { "about": "How the dock arrives when it was hidden.", "values": { "slide": "It slides in from the edge", "fade": "It fades in", "grow": "It grows into place" } },
+    "iconShape": { "about": "Puts every icon on the same shape.", "values": { "none": "Icons stay as they are", "circle": "A circle", "squircle": "A square with soft corners", "square": "A square", "hexagon": "A hexagon" } },
+    "indicator": { "about": "How running apps are marked.", "values": { "dots": "One dot for each window, up to three", "bar": "A line, longer for the app in use", "glow": "A soft light", "number": "The number of windows", "label": "The app's name. On a side dock it becomes a bar", "none": "Not at all" } }
+  },
+  "numbers": {
+    "opacity": "How solid the dock is", "borderWidth": "Thickness of the border, in pixels", "glowSize": "How far the glow reaches, in pixels", "shadow": "Strength of the shadow",
+    "grain": "Strength of the paper grain", "pixelSize": "Size of one pixel, for the `pixel` material", "iconScale": "Size of the icon inside its `iconShape`",
+    "iconTintAmount": "How much `iconTint` covers", "iconSaturation": "Colour in the icons. -1 is grey, 0 is normal"
+  },
+  "size": {
+    "icon": "Size of an icon, in pixels", "magnified": "Size it grows to, with `magnify`", "padding": "Space between the icons and the dock's edge", "spacing": "Space between icons",
+    "edgeGap": "Distance from the edge of the screen", "roundness": "Roundness of the corners. 0.5 is a full pill"
+  }
+}

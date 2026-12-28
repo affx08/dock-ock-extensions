@@ -1,0 +1,13 @@
+{
+  "name": "dock-ock-extensions",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.2" },
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "marked": "^16.0.0"
+  }
+}

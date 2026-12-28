@@ -1,0 +1,46 @@
+{
+  "id": "dockock.ember",
+  "name": "Ember",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "A dark arc with a warm glow",
+  "author": {
+    "name": "Dock-Ock"
+  },
+  "license": "MIT",
+  "category": "Docks",
+  "icon": "icon.svg",
+  "screenshots": [
+    "screenshots/dock.png"
+  ],
+  "permissions": [],
+  "docks": [
+    {
+      "id": "ember",
+      "name": "Ember",
+      "style": {
+        "shape": "arc",
+        "material": "neon",
+        "color": "#160B08",
+        "color2": "#2A110A",
+        "opacity": 0.92,
+        "border": "#FF8A4C",
+        "glow": "#FF5A1F",
+        "glowSize": 18,
+        "ink": "#FFE9DD",
+        "hover": "tilt",
+        "launch": "pulse",
+        "indicator": "bar",
+        "reveal": "grow",
+        "indicatorColor": "#FFB37A",
+        "size": {
+          "icon": 48,
+          "padding": 9,
+          "spacing": 9,
+          "edgeGap": 12,
+          "roundness": 0.5
+        }
+      }
+    }
+  ]
+}

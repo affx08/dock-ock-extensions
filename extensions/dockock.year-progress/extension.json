@@ -1,0 +1,25 @@
+{
+  "id": "dockock.year-progress",
+  "name": "Year progress",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "How much of the day, month and year has passed",
+  "author": {
+    "name": "Dock-Ock"
+  },
+  "license": "MIT",
+  "category": "Time",
+  "icon": "icon.svg",
+  "screenshots": [
+    "screenshots/dock.png"
+  ],
+  "permissions": [],
+  "widgets": [
+    {
+      "id": "year",
+      "name": "Year progress",
+      "tile": "Tile.qml",
+      "panel": "Panel.qml"
+    }
+  ]
+}

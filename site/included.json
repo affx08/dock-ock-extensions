@@ -1,0 +1,11 @@
+[
+  { "name": "Applications", "description": "Search and open every installed app" },
+  { "name": "Folder", "description": "The newest files as a fan, grid or list" },
+  { "name": "Clock", "description": "An analog dial or digital time" },
+  { "name": "Calendar", "description": "A month view and your agenda" },
+  { "name": "Now playing", "description": "Artwork and controls for any player" },
+  { "name": "Battery", "description": "Charge as a ring" },
+  { "name": "System monitor", "description": "Processor and memory as two rings" },
+  { "name": "Trash", "description": "See when it’s full, and drop files on it" },
+  { "name": "Ten docks", "description": "Glass, Islands, Taskline, Notch, Horizon, Paper, Arcade, Mono, Pebble and Named" }
+]

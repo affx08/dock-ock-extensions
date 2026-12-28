@@ -1,0 +1,11 @@
+{
+  "repo": "https://github.com/affx08/dock-ock-extensions",
+  "download": "",
+  "docs": [
+    { "title": "Begin", "pages": ["start", "first-widget", "first-dock"] },
+    { "title": "Widgets", "pages": ["widgets", "services", "recipes", "design"] },
+    { "title": "Docks", "pages": ["dock-styles", "dock-shaders"] },
+    { "title": "Reference", "pages": ["extension-json", "permissions", "command-line", "troubleshooting"] },
+    { "title": "Share", "pages": ["publish"] }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "dockock.aurora",
+  "name": "Aurora",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "Northern lights drift slowly through the dock",
+  "author": {
+    "name": "Dock-Ock"
+  },
+  "license": "MIT",
+  "category": "Docks",
+  "icon": "icon.svg",
+  "screenshots": [
+    "screenshots/dock.png"
+  ],
+  "permissions": [],
+  "docks": [
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "style": {
+        "shape": "floating",
+        "material": "solid",
+        "color": "#071A24",
+        "opacity": 1,
+        "border": {
+          "light": "#0B3B4A",
+          "dark": "#7CFFD63A"
+        },
+        "borderWidth": 1,
+        "ink": "#F2FFFB",
+        "shader": "aurora.frag",
+        "hover": "wave",
+        "launch": "pulse",
+        "indicator": "glow",
+        "reveal": "fade",
+        "indicatorColor": "#7CFFD6",
+        "size": {
+          "icon": 48,
+          "padding": 9,
+          "spacing": 7,
+          "edgeGap": 10,
+          "roundness": 0.5
+        }
+      }
+    }
+  ]
+}

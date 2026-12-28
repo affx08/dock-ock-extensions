@@ -1,0 +1,27 @@
+{
+  "id": "dockock.now-playing-wide",
+  "name": "Now playing, wide",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "Artwork, title and controls right in the dock",
+  "author": {
+    "name": "Dock-Ock"
+  },
+  "license": "MIT",
+  "category": "Media",
+  "icon": "icon.svg",
+  "screenshots": [
+    "screenshots/dock.png"
+  ],
+  "permissions": [
+    "media"
+  ],
+  "widgets": [
+    {
+      "id": "player",
+      "name": "Now playing, wide",
+      "tile": "Tile.qml",
+      "span": 3
+    }
+  ]
+}
