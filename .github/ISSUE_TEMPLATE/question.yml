@@ -1,0 +1,12 @@
+name: A question
+description: About using Dock-Ock, making something for it, or the guides
+labels: [question]
+assignees: [affx08]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to know?
+      description: No question is too small. If it's about something you're making, paste your code and what the terminal says.
+    validations:
+      required: true

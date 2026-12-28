@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions people ask
+    url: https://affx08.github.io/dock-ock-extensions/docs/questions.html
+    about: Your answer may already be here
+  - name: When something goes wrong
+    url: https://affx08.github.io/dock-ock-extensions/docs/troubleshooting.html
+    about: What the messages mean, for people who make widgets

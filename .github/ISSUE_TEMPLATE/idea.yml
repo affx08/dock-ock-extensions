@@ -1,0 +1,12 @@
+name: An idea
+description: Something Dock-Ock, the marketplace or the guides should have
+labels: [enhancement]
+assignees: [affx08]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What's your idea?
+      description: Say what you'd use it for. That helps more than a finished design.
+    validations:
+      required: true

@@ -76,4 +76,6 @@ If there are several messages, begin with the first. The others are often caused
 
 ## Still stuck
 
-Ask in the [marketplace's issues]({{repo}}/issues). No question is too small. Say what you wanted to happen and what happened instead, and paste your code and what `dock-ock ext dev` printed.
+[Ask us on GitHub]({{repo}}/issues/new?template=question.yml). No question is too small. Say what you wanted to happen and what happened instead, and paste your code and what `dock-ock ext dev` printed.
+
+If Dock-Ock itself is what broke, [report the bug]({{repo}}/issues/new?template=bug.yml).

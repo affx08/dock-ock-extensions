@@ -1,4 +1,5 @@
 // Shared by every page: the colours the site wears, the dock at the bottom, and search.
+import "./eggs.js";
 import { Dock, luminance, resolve } from "./dock.js";
 import { docks } from "./docks.js";
 import { items } from "./items.js";
@@ -119,9 +120,10 @@ async function search() {
         for (const w of words) { const s = title === w ? 14 : title.startsWith(w) ? 9 : title.includes(w) ? 6 : page.includes(w) ? 3 : text.includes(w) ? 1 : 0; if (!s) return null; score += s }
         return { ...e, score: score + (e.title === e.page ? 6 : 0) };
     }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 12);
+    if (words[0] === "affan") found.unshift({ title: "Affan", page: "The coolest person alive", text: "Also made Dock-Ock", egg: true });
     results.innerHTML = found.map((e, i) => {
         const at = words[0] ? Math.max(0, e.text.toLowerCase().indexOf(words[0]) - 30) : 0, from = at ? e.text.indexOf(" ", at) + 1 : 0;
-        return `<li><a href="${up}${e.url}"${i ? "" : ' class="on"'}><b>${safe(e.title)}</b><span>${safe(e.page === e.title ? "" : e.page + ". ")}${safe(e.text.slice(from, from + 110))}</span></a></li>`;
+        return `<li><a href="${e.egg ? "#affan" : up + e.url}"${i ? "" : ' class="on"'}><b>${safe(e.title)}</b><span>${safe(e.page === e.title ? "" : e.page + ". ")}${safe(e.text.slice(from, from + 110))}</span></a></li>`;
     }).join("");
     said.textContent = found.length ? "" : `Nothing matches “${field.value}”. Try a shorter word.`;
 }

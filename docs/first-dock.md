@@ -68,7 +68,7 @@ This kind of file is called JSON, and it's strict. When something is off, `dock-
 
 ## Two other ways
 
-**In the playground.** The [playground](../playground/) on this website has a button for every setting and writes the `style` for you. Copy it from there, and paste it over the one in your file.
+**In the playground.** The [playground](../playground/) on this website has a button for every setting. When you like what you see, press **Copy the dock** there, and paste it over the one in your file.
 
 **In Dock-Ock's settings.** Change your dock under **Appearance** until you like it. At the bottom, under **Share this dock**, type a name and press **Save**. Dock-Ock makes the folder and tells you where it is.
 

@@ -132,7 +132,6 @@ input[type="range"]::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border-ra
 .colour input::-webkit-color-swatch-wrapper { padding: 0 } .colour input::-webkit-color-swatch { border: 0; border-radius: 10px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2) }
 .colour.unset input { opacity: .35 }
 .colour button { text-decoration: underline; font-size: .9rem; min-height: 1.5rem }
-.result pre { max-height: 17rem }
 .row { display: flex; flex-wrap: wrap; gap: .5rem }
 
 .code { position: relative; background: #10261E; color: #EAF6F1; border-radius: 20px; overflow: hidden }
@@ -165,7 +164,6 @@ input[type="range"]::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border-ra
 .make ol li { counter-increment: n; position: relative; padding-left: 3.2rem }
 .make ol li::before { content: counter(n); position: absolute; left: 0; top: -.15rem; font: 800 1.5rem/1.4 var(--display); width: 2.1rem; height: 2.1rem; text-align: center; background: var(--pop); color: var(--on-pop); border-radius: 10px }
 .make ol b { font: 700 1.22rem/1.3 var(--display) }
-.make ol .code { margin-top: .6rem }
 .facts { display: grid; gap: 1.4rem; font-size: 1.12rem }
 .asks { background: var(--ink); color: var(--ground); border-radius: 28px; padding: 1.8rem }
 .asks figcaption { font: 700 1.35rem/1.2 var(--display); margin-bottom: 1.1rem }
@@ -178,8 +176,7 @@ input[type="range"]::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border-ra
 .full .band { padding-top: clamp(4rem, 8vw, 7rem) }
 .full .button { background: var(--type); color: var(--face) } .full .button.quiet { background: none; color: var(--type); box-shadow: inset 0 0 0 2px var(--type) }
 .full li::before { background: var(--on-block, var(--pop)) !important; color: var(--block, var(--on-pop)) !important }
-.full .code { box-shadow: 0 0 0 1px rgb(255 255 255 / .12) } .full :focus-visible { outline-color: var(--type) }
-.make ol .code [data-copy] { top: .5rem }
+.full :focus-visible { outline-color: var(--type) }
 
 /* ---- extensions ---- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.2rem 1.5rem }
@@ -355,7 +352,7 @@ th { text-align: left; font-weight: 700 } th, td { padding: .6rem 1rem .6rem 0; 
     input[type="range"]::-webkit-slider-thumb { width: 1.8rem; height: 1.8rem; margin-top: -10px } input[type="range"]::-moz-range-thumb { width: 1.8rem; height: 1.8rem }
     .colour input { width: 2.75rem; height: 2.75rem } .colour button, .switch, .back { min-height: 2.75rem } .back { display: inline-flex; align-items: center; margin-bottom: .8rem }
     .side a { padding: .62rem .8rem } .foot li { margin: 0 } .foot li a { display: inline-block; padding: .5rem 0 } .card .wear { padding: .65rem 1.1rem }
-    .code [data-copy] { padding: .5rem .9rem; right: .35rem; top: .35rem } .code.line [data-copy], .make ol .code [data-copy] { top: 50%; translate: 0 -50% }
+    .code [data-copy] { padding: .5rem .9rem; right: .35rem; top: .35rem } .code.line [data-copy] { top: 50%; translate: 0 -50% }
     .code.line pre { padding-block: 1rem }
     .dk-panel button { padding: 10px 15px } .dk-panel button.bare { padding: 13px } .dk-panel input { padding: 11px 13px; font-size: 16px } .dk-panel textarea { font-size: 16px }
     .month > * { line-height: 36px } article :is(h2, h3) a.hash { display: none }
@@ -365,7 +362,7 @@ th { text-align: left; font-weight: 700 } th, td { padding: .6rem 1rem .6rem 0; 
     .scroll > * { flex: none } .picker label > span { white-space: nowrap }
     .hero .picker { width: 100% }
     .tabs.scroll { padding-bottom: 0 !important } .ground .controls { min-height: 0; margin-inline: calc(var(--side) * -.5) }
-    .code.line pre { margin-right: 4.7rem; padding-right: 0 } .make ol li { padding-left: 2.7rem } .make ol .code pre { padding-left: .8rem }
+    .code.line pre { margin-right: 4.7rem; padding-right: 0 } .make ol li { padding-left: 2.7rem }
     .foot div { grid-template-columns: 1fr 1fr }
     /* tables become lists, so nothing has to be scrolled sideways */
     .table thead { position: absolute; opacity: 0; pointer-events: none } .table :is(table, tbody, tr, td) { display: block }
@@ -388,14 +385,13 @@ th { text-align: left; font-weight: 700 } th, td { padding: .6rem 1rem .6rem 0; 
 
 /* ---- finding the way: the path on the landing page, and pictures in the guides ---------------------------------- */
 .widgets .after { margin-top: 1.8rem; display: block } .widgets .after a { margin: 0; padding: 0 }
-.make h3 { font-size: 1.5rem; margin-top: 3.4rem }
 .make ol.path { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.6rem), 1fr)); gap: 1.6rem 1.5rem; margin: 1.3rem 0 2.6rem }
 .make .path li { margin: 0 } .make .path a { font: 700 1.16rem/1.3 var(--display) } .make .path p { margin: .3rem 0 0 }
 article .before { color: var(--quiet) }
 .shotpic img { height: auto } .shotpic img:not(.small) { max-width: 44rem } .shotpic .small { width: 6rem; border-radius: 0 }
 
 /* ---- the button that puts the dock away: the same corner on every page ------------------------------------------ */
-#away { position: fixed; z-index: 31; right: 1rem; bottom: 1rem; display: flex; align-items: center; gap: .45rem; height: 2.75rem; padding: 0 .95rem 0 .75rem; border-radius: 14px; background: color-mix(in oklab, var(--ground) 88%, var(--ink)); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 4px 16px rgb(0 10 6 / .22); font-size: .93rem; font-weight: 600 }
+#away { position: fixed; z-index: 29; right: 1rem; bottom: 1rem; display: flex; align-items: center; gap: .45rem; height: 2.75rem; padding: 0 .95rem 0 .75rem; border-radius: 14px; background: color-mix(in oklab, var(--ground) 88%, var(--ink)); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 4px 16px rgb(0 10 6 / .22); font-size: .93rem; font-weight: 600 }
 @media (hover: hover) { #away:hover { background: var(--ink); color: var(--ground) } }
 #away svg { width: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 #away rect { fill: currentColor; stroke: none; transition: opacity .3s } #away path { transition: transform .3s var(--out); transform-origin: 10px 6.5px }
@@ -407,3 +403,17 @@ article .before { color: var(--quiet) }
 @media (max-width: 70rem) { #away { width: 2.75rem; padding: 0; justify-content: center } #away span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } }
 @media (max-width: 700px) { #away { right: .7rem; bottom: 5.4rem } body[data-edge="right"] #away { bottom: .7rem } }
 @media print { #dock, #away { display: none } }
+
+/* ---- a small section for a small invitation ---- */
+.full:has(.make) { margin-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(2.4rem, 4vw, 3.4rem) } .full .make { padding-top: clamp(2.4rem, 4vw, 3.4rem) }
+.make > header { margin-bottom: 1.6rem } .make h2 { font-size: clamp(1.8rem, 3.6vw, 2.9rem) } .make ol.path { margin-bottom: 2rem }
+.foot .by { text-decoration: underline }
+
+/* ---- surprises ---- */
+.month .now { box-shadow: inset 0 0 0 2px currentColor; border-radius: 10px; font-weight: 700 } .under { margin-top: 10px; min-height: 2.2rem; font-size: 13px } .under button { white-space: nowrap }
+.ock .shades { color: var(--pop); fill: currentColor; opacity: 0; transform: translateY(-190px) rotate(-14deg); transform-origin: 382px 280px; transition: transform .6s var(--out), opacity .2s }
+.ock .glint { fill: none; stroke: var(--ground); stroke-width: 7; stroke-linecap: round }
+.ock.cool .shades { opacity: 1; transform: none } .ock.cool .eyes { opacity: 0 }
+#egg { position: fixed; z-index: 40; left: 50%; top: 1.2rem; translate: -50% -6rem; width: max-content; max-width: calc(100vw - 2rem); padding: .8rem 1.3rem; border-radius: 14px; background: var(--pop); color: var(--on-pop); font-weight: 700; text-align: center; box-shadow: 0 10px 30px rgb(0 10 6 / .35); visibility: hidden; transition: translate .4s var(--out), visibility 0s .4s }
+#egg.on { translate: -50% 0; visibility: visible; transition: translate .4s var(--out), visibility 0s }
+.rain { position: fixed; inset: 0; z-index: 39; pointer-events: none; overflow: clip } .rain svg { position: absolute; top: -4rem; color: var(--pop); animation: rain 3s linear both } @keyframes rain { to { transform: translateY(calc(100vh + 8rem)) rotate(var(--turn)) } }

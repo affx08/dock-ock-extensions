@@ -1,0 +1,23 @@
+name: A problem with a widget or a dock from the marketplace
+description: Something you installed from the marketplace doesn't work, or does something it shouldn't
+labels: [bug]
+assignees: [affx08]
+body:
+  - type: input
+    id: extension
+    attributes:
+      label: Which one, and which version?
+      description: In Dock-Ock's settings, under Marketplace
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What did you do, and what happened?
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      placeholder: Fedora KDE 43, Plasma 6.5

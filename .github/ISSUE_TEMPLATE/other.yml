@@ -1,0 +1,11 @@
+name: Something else
+description: Anything that doesn't fit the others. It goes straight to Affan
+assignees: [affx08]
+body:
+  - type: textarea
+    id: message
+    attributes:
+      label: What's on your mind?
+      description: Everyone can read this, so leave out anything private.
+    validations:
+      required: true

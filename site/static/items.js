@@ -1,5 +1,7 @@
 // What stands in the dock on this website. Everything is real: the clock is your clock, notes stay in
 // your browser, the weather comes from Open-Meteo once you name a town, and the tune is played here.
+// Only the calendar is not: it stays on the day Affan was born.
+const born = new Date(2006, 0, 26);
 const up = document.documentElement.dataset.up ?? "";
 const html = (box, text) => { box.insertAdjacentHTML("beforeend", text); return box.lastElementChild };
 const picture = name => el => { el.innerHTML = `<img src="${up}${name}" alt="" draggable="false">` };
@@ -78,15 +80,16 @@ const weather = {
 function follow(source, paint) { source.watch.add(paint); paint(); return () => source.watch.delete(paint) }
 
 function calendarPanel(box) {
-    const shown = new Date(); shown.setDate(1);
+    const shown = new Date(born); shown.setDate(1);
     box.style.width = "264px";
     const paint = () => {
         const today = new Date().toDateString(), first = (shown.getDay() + 6) % 7, y = shown.getFullYear(), m = shown.getMonth();
         const cells = Array.from({ length: 42 }, (_, i) => new Date(y, m, i - first + 1));
         box.innerHTML = `<div class="between"><b>${monthYear.format(shown)}</b><span><button type="button" class="bare" data-go="-1" aria-label="Earlier month"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><button type="button" class="bare" data-go="1" aria-label="Later month"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button></span></div>
-            <div class="month">${cells.slice(0, 7).map(d => `<small>${day.format(d).slice(0, 2)}</small>`).join("")}${cells.map(d => `<span${d.toDateString() === today ? ' class="today" aria-current="date"' : d.getMonth() !== m ? ' class="other"' : ""}>${d.getDate()}</span>`).join("")}</div>`;
+            <div class="month">${cells.slice(0, 7).map(d => `<small>${day.format(d).slice(0, 2)}</small>`).join("")}${cells.map(d => `<span${d.toDateString() === born.toDateString() ? ' class="today"' : d.toDateString() === today ? ' class="now" aria-current="date"' : d.getMonth() !== m ? ' class="other"' : ""}>${d.getDate()}</span>`).join("")}</div>
+            <div class="between under"><span class="soft">${y === 2006 && m === 0 ? "Affan was born on this day" : m === 0 ? "Affan’s birthday is on the 26th" : ""}</span><button type="button" data-now>${y === new Date().getFullYear() && m === new Date().getMonth() ? "Back to 2006" : "Today"}</button></div>`;
     };
-    box.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { const go = +b.dataset.go; shown.setMonth(shown.getMonth() + go); paint(); box.querySelector(`[data-go="${go}"]`).focus() } });
+    box.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (e.target.closest("[data-now]")) { const to = e.target.textContent === "Today" ? new Date() : born; shown.setFullYear(to.getFullYear(), to.getMonth(), 1); paint(); box.querySelector("[data-now]").focus() } if (b) { const go = +b.dataset.go; shown.setMonth(shown.getMonth() + go); paint(); box.querySelector(`[data-go="${go}"]`).focus() } });
     paint();
 }
 
@@ -117,7 +120,7 @@ function yearPanel(box) {
 
 function notePanel(box) {
     const area = html(box, '<textarea aria-label="Your note" placeholder="Write something. It stays in this browser."></textarea>');
-    area.value = keep.get("note", "");
+    area.value = keep.get("note", "Affan is the coolest person alive.\n\nThis is a fact. Please don’t argue with a sticky note.");
     area.oninput = () => keep.set("note", area.value);
 }
 
@@ -153,7 +156,7 @@ function appsPanel(box) {
     box.style.width = "340px";
     box.innerHTML = '<input type="search" aria-label="Find a page" placeholder="Find a page"><div class="apps"></div>';
     const [input, grid] = box.children;
-    const paint = () => { const found = places.filter(p => p[0].toLowerCase().includes(input.value.trim().toLowerCase())); grid.innerHTML = found.map(p => `<a href="${up}${p[1]}"><img src="${up}${p[2]}" alt="">${p[0]}</a>`).join("") || '<p class="soft">No page by that name</p>' };
+    const paint = () => { const found = places.filter(p => p[0].toLowerCase().includes(input.value.trim().toLowerCase())); grid.innerHTML = found.map(p => `<a href="${up}${p[1]}"><img src="${up}${p[2]}" alt="">${p[0]}</a>`).join("") || `<p class="soft">${input.value.trim().toLowerCase() === "affan" ? "Not a page. A legend." : "No page by that name"}</p>` };
     input.oninput = paint;
     input.onkeydown = e => { if (e.key === "Enter") grid.querySelector("a")?.click() };
     paint();
@@ -184,13 +187,13 @@ export function items({ small = false, repo }) {
         page("playground", "Playground", "icons/playground.svg", "playground/"),
         { ...page("code", "Extensions on GitHub", "icons/code.svg", repo), short: "GitHub", large: true },
         gap("a"),
-        { id: "clock", name: "Clock", kind: "widget", tip: () => time.format(new Date()), panel: clockPanel, draw(el) {
+        { id: "clock", name: "Clock", kind: "widget", tip: () => { const n = new Date(); return time.format(n) + (n.getHours() % 12 === 1 && n.getMinutes() === 26 ? ", also known as Affan o’clock" : "") }, panel: clockPanel, draw(el) {
             const hand = (angle, length, width, color) => `<path d="M128 ${128 + width}V${128 - length}" stroke="${color}" stroke-width="${width}" stroke-linecap="round" transform="rotate(${angle} 128 128)"/>`;
             every(1000, () => { const n = new Date(), h = n.getHours(), m = n.getMinutes(), s = n.getSeconds();
                 el.innerHTML = svg(face() + `<circle cx="128" cy="128" r="92" fill="#FBFBFD"/>${Array.from({ length: 12 }, (_, i) => `<path d="M128 46v${i % 3 ? 7 : 14}" stroke="#1D1D1F" stroke-width="${i % 3 ? 4 : 6}" transform="rotate(${i * 30} 128 128)"/>`).join("")}` + hand(h * 30 + m / 2, 44, 10, "#1D1D1F") + hand(m * 6 + s / 10, 66, 8, "#1D1D1F") + hand(s * 6, 74, 4, "#FF7A0A") + '<circle cx="128" cy="128" r="8" fill="#FF7A0A"/>') }, el);
         } },
-        { id: "calendar", name: "Calendar", kind: "widget", panel: calendarPanel, tip: () => new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }), draw(el) {
-            every(60000, () => { const n = new Date(); el.innerHTML = svg(`<rect x="16" y="16" width="224" height="224" rx="54" fill="#fff"/><path d="M16 88V70a54 54 0 0 1 54-54h116a54 54 0 0 1 54 54v18z" fill="#F0443A"/><text x="128" y="70" text-anchor="middle" font-size="40" font-weight="700" fill="#fff">${n.toLocaleDateString(undefined, { weekday: "short" })}</text><text x="128" y="198" text-anchor="middle" font-size="116" font-weight="600" fill="#1D1D1F">${n.getDate()}</text>`) }, el);
+        { id: "calendar", name: "Calendar", kind: "widget", panel: calendarPanel, tip: () => born.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }), draw(el) {
+            const n = born; el.innerHTML = svg(`<rect x="16" y="16" width="224" height="224" rx="54" fill="#fff"/><path d="M16 88V70a54 54 0 0 1 54-54h116a54 54 0 0 1 54 54v18z" fill="#F0443A"/><text x="128" y="70" text-anchor="middle" font-size="40" font-weight="700" fill="#fff">${n.toLocaleDateString(undefined, { weekday: "short" })}</text><text x="128" y="198" text-anchor="middle" font-size="116" font-weight="600" fill="#1D1D1F">${n.getDate()}</text>`);
         } },
         { id: "timer", name: "Focus timer", short: "Timer", kind: "widget", panel: timerPanel, tip: () => `Focus: ${Math.ceil(timer.remaining / 60000)} min left`, draw(el) { follow(timer, () => { el.innerHTML = svg(face() + ring(72, timer.remaining / timer.whole, "#FF4D42") + `<text x="128" y="153" text-anchor="middle" font-size="70" font-weight="700" fill="#fff" fill-opacity="${timer.end ? 1 : 0.7}">${Math.ceil(timer.remaining / 60000)}</text>`) }) } },
         { id: "year", name: "Year progress", short: "Year", kind: "widget", large: true, panel: yearPanel, tip: () => Math.floor(passed().year * 100) + "% of " + new Date().getFullYear(), draw(el) { every(60000, () => { const p = passed(); el.innerHTML = svg(face() + ring(86, p.year, "#FF9F0A", 17) + ring(61, p.month, "#2F8CFF", 17) + ring(36, p.day, "#30D158", 17)) }, el) } },

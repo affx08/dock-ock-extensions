@@ -1,9 +1,9 @@
-// The playground, and the short version of it on the landing page. Every control changes the dock on this
+// The playground. Every control changes the dock on this
 // page. What comes out is the `style` of an extension.json.
 import { chosen, dock, wear } from "./site.js";
 
 const rules = JSON.parse(document.getElementById("dock-rules").textContent), normal = { icon: 52, magnified: 92, padding: 6, spacing: 5, edgeGap: 6, roundness: 0.32 };
-const box = document.querySelector(".play"), whole = box.dataset.full !== undefined, find = s => box.querySelector(s), each = (s, run) => box.querySelectorAll(s).forEach(run);
+const box = document.querySelector(".play"), find = s => box.querySelector(s), each = (s, run) => box.querySelectorAll(s).forEach(run);
 const titles = { shape: "Shape", material: "Made of", hover: "When you point", launch: "When an app opens", reveal: "When it appears", indicator: "Under running apps", iconShape: "Icon shape", color: "Dock", border: "Border", glow: "Glow", ink: "Text and lines", indicatorColor: "Running apps", iconBackground: "Behind icons",
     opacity: "See-through", borderWidth: "Border width", glowSize: "Glow size", shadow: "Shadow", grain: "Paper grain", pixelSize: "Pixel size", iconScale: "Size inside the shape", iconSaturation: "Colour in icons", icon: "Icon size", magnified: "Grows to", padding: "Padding", spacing: "Between icons", edgeGap: "From the edge", roundness: "Round corners" };
 const word = { glass: "Glass", clear: "Clear glass", bar: "Bar", none: "Nothing", number: "Window count", label: "App name", notch: "Notch" };
@@ -15,7 +15,7 @@ const slide = (key, [from, to], kind) => `<label class="field"><span>${titles[ke
 const number = key => slide(key, rules.numbers[key], "number"), size = key => slide(key, rules.size[key], "size");
 const colours = keys => `<fieldset class="colours"><legend>Colours</legend>${keys.map(key => `<div class="colour"><label><input type="color" data-colour="${key}"><span>${titles[key]}</span></label><button type="button" data-clear="${key}" aria-label="Clear the colour: ${titles[key]}">Clear</button></div>`).join("")}</fieldset>`;
 const fields = list => `<div class="fields">${list.join("")}</div>`;
-if (whole) {
+{
     const things = dock.everything().filter(i => i.kind !== "separator");
     const parts = {
         Shape: chips("shape") + chips("material") + fields([size("roundness"), number("opacity")]),
@@ -45,7 +45,7 @@ if (whole) {
     const tick = () => each("[data-thing]", t => t.checked = dock.items.some(i => i.id === t.value));
     document.addEventListener("dockitems", tick);
     tick();
-} else find(".controls").innerHTML = chips("shape") + chips("material") + chips("hover");
+}
 
 // ---- a style from a link is somebody else's text: keep only what the rules allow -----------------------------
 const hex = v => typeof v === "string" && /^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(v);
@@ -62,6 +62,7 @@ function clean(from) {
     return style;
 }
 const shown = () => clean(style);   // without the pictures and shaders of a marketplace dock, which can't be copied as text
+const text = () => '"style": ' + JSON.stringify(shown(), null, 2).replace(/\{\s+"light": ("[^"]+"),\s+"dark": ("[^"]+")\s+\}/g, '{ "light": $1, "dark": $2 }');
 const link = () => location.origin + location.pathname + "#dock=" + btoa(JSON.stringify(shown())).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 
 // ---- the dock and the controls, kept in step --------------------------------------------------------------------
@@ -84,8 +85,6 @@ function show() {
         line.classList.toggle("unset", !one);
         line.querySelector("button").hidden = !one;
     });
-    if (!whole) return;
-    find("code").textContent = '"style": ' + JSON.stringify(shown(), null, 2).replace(/\{\s+"light": ("[^"]+"),\s+"dark": ("[^"]+")\s+\}/g, '{ "light": $1, "dark": $2 }');
     find("[data-light]").hidden = !style.shader;
     find("[data-undo]").disabled = !past.length;
 }
@@ -116,7 +115,7 @@ box.addEventListener("input", e => {
     else if (colour) { remember(colour); style[colour] = value.toUpperCase(); if (colour === "color") { delete style.color2; delete style.shader } if (colour === "border") style.borderWidth ||= 2; if (colour === "glow") style.glowSize ||= 14 }
     else return;
     apply();
-    if (whole) demo[key]?.();   // you can't see these two unless something happens
+    demo[key]?.();   // you can't see these two unless something happens
 });
 box.addEventListener("change", e => {
     dock.putAway(false);
@@ -146,9 +145,10 @@ box.addEventListener("click", e => {
     if (b.dataset.surprise !== undefined) { past.push(style); set(surprise()) }
     if (b.dataset.undo !== undefined && past.length) set(past.pop());
     if (b.dataset.show) demo[b.dataset.show]();
-    if (b.dataset.link !== undefined) navigator.clipboard.writeText(link()).then(() => b.textContent = "Link copied", () => b.textContent = "Couldn’t copy").then(() => setTimeout(() => b.textContent = "Copy a link to it", 1800));
+    const what = b.dataset.link !== undefined ? link() : b.dataset.style !== undefined ? text() : "";
+    if (what) { const name = b.dataset.was ??= b.textContent; navigator.clipboard.writeText(what).then(() => b.textContent = "Copied", () => b.textContent = "Couldn’t copy").then(() => setTimeout(() => b.textContent = name, 1800)) }
 });
-if (whole && location.hash.startsWith("#dock=")) {
+if (location.hash.startsWith("#dock=")) {
     try { const sent = clean(JSON.parse(atob(location.hash.slice(6).replace(/-/g, "+").replace(/_/g, "/")))); if (sent) { style = sent; wear(mine()).then(show) } } catch {}   // a broken link opens the playground as it was
     history.replaceState(null, "", location.pathname);
 }

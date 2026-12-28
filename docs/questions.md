@@ -59,3 +59,18 @@ It stays on the person's computer. It's deleted when they remove the extension.
 ## Do you count installs?
 
 No. There's no number to see, for you or for us. Dock-Ock doesn't report what people install.
+
+## Where do I ask something else?
+
+On GitHub, where Affan, who makes Dock-Ock, gets a message about it. You need a free account, and anyone can read what you write.
+
+- [Report a bug]({{repo}}/issues/new?template=bug.yml) in Dock-Ock
+- [Ask a question]({{repo}}/issues/new?template=question.yml)
+- [Suggest an idea]({{repo}}/issues/new?template=idea.yml)
+- [Something else]({{repo}}/issues/new?template=other.yml)
+
+If a widget or a dock from the marketplace is broken, use **Report a problem** on its page in the [marketplace](../marketplace/).
+
+## Who is Affan?
+
+The coolest person alive. It says so on the sticky note.

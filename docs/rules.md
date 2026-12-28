@@ -9,7 +9,7 @@
 
 {{codeRules}}
 
-The check reads your code as text and can be wrong. If it stops you for no good reason, [tell us]({{repo}}/issues).
+The check reads your code as text and can be wrong. If it stops you for no good reason, [tell us]({{repo}}/issues/new?template=question.yml).
 
 ## In extension.json
 

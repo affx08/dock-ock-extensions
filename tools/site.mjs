@@ -63,50 +63,20 @@ export function buildSite({ at, dist, read, write, zip, filesIn, extensions, sit
     }).join("") : "<li><b>Nothing</b><span>It draws itself and remembers its own settings</span></li>";
     const ruleset = `<script type="application/json" id="dock-rules">${json(rules.dock)}</script>`;
     const play = {
-        short: `<div class="play short"><div class="controls"></div><div class="row"><button type="button" class="button pop" data-surprise>Surprise me</button><a class="button" href="playground/">Open the playground</a></div>${ruleset}</div>`,
         full: `<div class="split"><div class="bench"><div class="tabs scroll" role="tablist" aria-label="What to change"></div><div class="controls"></div></div>
-<div class="result"><h2>Keep it</h2><p>This is your dock as text. Put it in an <a href="../docs/first-dock.html">extension</a> to use it in the app, or send somebody the link.</p><p data-light hidden>The moving light isn’t part of it. That’s a <a href="../docs/dock-shaders.html">file of its own</a>.</p><figure class="code"><figcaption>extension.json</figcaption><pre tabindex="0" aria-label="Your dock’s style"><code></code></pre><button type="button" data-copy="">Copy</button></figure><div class="row"><button type="button" class="button quiet" data-link>Copy a link to it</button></div></div>${ruleset}</div>`
+<div class="result"><h2>Keep it</h2><p>Send somebody a link to this dock. Or copy it, and paste it into an extension to use it in the app. <a href="../docs/first-dock.html">Your first dock</a> shows where it goes.</p><p data-light hidden>The moving light isn’t part of it. That’s a <a href="../docs/dock-shaders.html">file of its own</a>.</p><div class="row"><button type="button" class="button pop" data-link>Copy the link</button><button type="button" class="button quiet" data-style>Copy the dock</button></div></div>${ruleset}</div>`
     };
 
     // ---- landing page -------------------------------------------------------------------------------------------
-    const sample = `import QtQuick
-import DockOck.Api as Api
-
-Api.Widget {
-    id: widget
-    property int glasses: Api.Storage.get("glasses", 0)
-    tooltip: glasses + " glasses today"
-
-    onClicked: {
-        glasses += 1
-        Api.Storage.set("glasses", glasses)
-    }
-
-    Api.Tile {
-        anchors.fill: parent
-        Api.Ring {
-            anchors.fill: parent
-            anchors.margins: widget.size * 0.1
-            value: widget.glasses / 8
-            color: Api.Theme.blue
-        }
-        Api.Label {
-            anchors.centerIn: parent
-            text: widget.glasses
-            font.pixelSize: widget.size * 0.4
-        }
-    }
-}`;
     const featured = extensions.filter(e => e.docks);
     const home = {
-        play: play.short, sample: figure(sample, "qml", "Tile.qml"), asks: `<ul>${asks(byId["dockock.weather"])}</ul>`,
+        asks: `<ul>${asks(byId["dockock.weather"])}</ul>`,
         shelf: `<ul class="cards">${featured.map(e => card(e, "")).join("")}</ul>`,
-        get: (site.download ? `<a class="button" href="${escape(site.download)}">Get Dock-Ock</a> ` : "") + `<a class="button${site.download ? " quiet" : ""}" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/">Read the guides</a>` + `<small>${site.download ? "Runs" : "You can’t download Dock-Ock yet. It runs"} on <a href="docs/questions.html#which-linux-does-it-run-on">any Linux distribution</a> with KDE Plasma 6 and Wayland.</small>`,
-        "cmd-new": figure("dock-ock ext new water-count", "sh"), "cmd-dev": figure("dock-ock ext dev water-count", "sh"), "cmd-check": figure("dock-ock ext check water-count", "sh")
+        get: (site.download ? `<a class="button" href="${escape(site.download)}">Get Dock-Ock</a> ` : "") + `<a class="button${site.download ? " quiet" : ""}" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/">Read the guides</a>` + `<small>${site.download ? "Runs" : "You can’t download Dock-Ock yet. It runs"} on <a href="docs/questions.html#which-linux-does-it-run-on">any Linux distribution</a> with KDE Plasma 6 and Wayland.</small>`
     };
     page("index.html", {
         title: "Dock-Ock, the dock that changes its skin", description: "A dock for KDE Plasma that you can make your own: pick its shape, what it’s made of and how it moves, and add widgets other people made.",
-        name: "home", scripts: ["home.js", "play.js", "cards.js"],
+        name: "home", scripts: ["home.js", "cards.js"],
         // The app's links to an extension look like #/its-id.
         body: `<script>if (location.hash.startsWith("#/")) location.replace("marketplace/" + encodeURIComponent(location.hash.slice(2)) + ".html")</script>\n` + read(at("site/home.html")).replace(/\{\{([\w-]+)\}\}/g, (all, k) => home[k] ?? missing(all))
     });
@@ -141,7 +111,7 @@ ${prefs.length ? `<h2>What you can change</h2><ul class="plain">${prefs.map(p =>
 <h2>What it may do</h2><ul class="plain">${asks(e)}</ul></div>
 <aside><h2>Install it</h2><ol class="steps"><li>Open Dock-Ock’s settings</li><li>Choose <b>Marketplace</b></li><li>Find <b>${escape(e.name)}</b> and press <b>Install</b></li></ol>
 <h2>About</h2><dl><dt>By</dt><dd>${escape(e.author.name)}</dd><dt>Kind</dt><dd>${holds}</dd><dt>Category</dt><dd>${escape(e.category)}</dd><dt>Version</dt><dd>${e.version}</dd><dt>Updated</dt><dd>${date(e.updated)}</dd><dt>License</dt><dd>${escape(e.license)}</dd><dt>Size</dt><dd>${Math.max(1, Math.round(e.size / 1024))} KB</dd></dl>
-<h2>See more</h2><p><a href="${repo}/tree/main/extensions/${e.id}">Read its code</a></p><p><a href="${repo}/commits/main/extensions/${e.id}">Every change to it</a></p><p><a href="${repo}/issues/new?title=${encodeURIComponent(e.name + ": ")}">Report a problem</a></p></aside></div></section>`
+<h2>See more</h2><p><a href="${repo}/tree/main/extensions/${e.id}">Read its code</a></p><p><a href="${repo}/commits/main/extensions/${e.id}">Every change to it</a></p><p><a href="${repo}/issues/new?template=extension.yml&amp;title=${encodeURIComponent(e.name + ": ")}&amp;extension=${encodeURIComponent(e.name + " " + e.version)}">Report a problem</a></p></aside></div></section>`
         });
         search.push({ title: e.name, page: e.docks ? "Dock" : "Widget", text: e.description, url });
     }
@@ -234,7 +204,7 @@ ${prefs.length ? `<h2>What you can change</h2><ul class="plain">${prefs.map(p =>
         write(`downloads/${kind}-starter.zip`, zip([...filesIn(dir).map(f => [`${id}/${f}`, Buffer.from(read(path.join(dir, f)).replaceAll("{{slug}}", id).replaceAll("{{title}}", title))]), [`${id}/icon.png`, fs.readFileSync(at("templates/icon.png"))]]));
     }
     write("downloads/icon-template.svg", read(at("templates/icon-template.svg")));
-    page("404.html", { title: "Page not found · Dock-Ock", description: "This page isn’t here", up: site.url, body: `<section class="lost"><h1>This page isn’t here</h1><p>It may have moved, or the address has a mistake in it.</p><p class="go"><a class="button" href="${site.url}">Go to the start</a> <a class="button quiet" href="${site.url}marketplace/">Browse the marketplace</a></p></section>` });
+    page("404.html", { title: "Page not found · Dock-Ock", description: "This page isn’t here", up: site.url, body: `<section class="lost"><h1>This page isn’t here</h1><p>It may have moved, or the address has a mistake in it. Even Affan couldn’t find it, and Affan is the coolest person alive.</p><p class="go"><a class="button" href="${site.url}">Go to the start</a> <a class="button quiet" href="${site.url}marketplace/">Browse the marketplace</a></p></section>` });
     for (const f of filesIn(at("site/static"))) write(f, fs.readFileSync(at("site/static", f)));
     write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "marketplace/", "playground/", ...extensions.map(e => `marketplace/${e.id}.html`), ...guides.map(g => `docs/${g}.html`)].map(u => `<url><loc>${site.url}${u}</loc></url>`).join("")}</urlset>\n`);
     return pages;

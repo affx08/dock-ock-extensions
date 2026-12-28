@@ -1,0 +1,28 @@
+name: A bug in Dock-Ock
+description: The dock itself, its settings or something that came with it doesn't work
+labels: [bug]
+assignees: [affx08]
+body:
+  - type: textarea
+    id: happened
+    attributes:
+      label: What did you do, and what happened?
+      description: A picture or a short recording helps. You can drag it in here.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      description: In System Settings, under About this System. The distribution and the Plasma version are enough.
+      placeholder: Fedora KDE 43, Plasma 6.5
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Dock-Ock's version, if you know it
