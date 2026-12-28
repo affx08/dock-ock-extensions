@@ -9,7 +9,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 export const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) };
 const mix = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
 
-// A dock from the marketplace or the builder has no skin of its own, so it gets one from its colours.
+// A dock from the marketplace or the playground has no skin of its own, so it gets one from its colours.
 export function skinFor(style) {
     if (!style.color && !style.glow && !style.border) return docks.find(d => (d.style.material ?? "glass") === (style.material ?? "glass"))?.skin ?? docks[0].skin;
     const pick = c => typeof c === "object" ? c.light : c, s = resolve(style, false, "#6236E0");
@@ -73,13 +73,24 @@ async function dress(choice, skin) {
 }
 const stage = document.getElementById("dock");
 if (stage) {
-    const small = matchMedia("(max-width: 700px)"), list = () => items({ small: small.matches, repo: root.dataset.repo });
+    const small = matchMedia("(max-width: 700px)"), list = (few = small.matches) => items({ small: few, repo: root.dataset.repo });
     const first = chosen(), skin = first.skin ?? docks[0].skin;
     dock = new Dock(stage, { items: list(), style: first.style, dark: luminance(skin.ground) < 0.18, window: true });
     dress(first, skin);
     dock.gone = [];
-    dock.onremove = id => dock.gone.push(id);
-    dock.restore = () => { dock.gone = []; dock.setItems(list()) };
+    const tell = () => document.dispatchEvent(new CustomEvent("dockitems"));
+    dock.onremove = id => { dock.gone.push(id); tell() };
+    dock.restore = () => { dock.gone = []; dock.setItems(list()); tell() };
+    dock.everything = () => list(false);
+    dock.choose = ids => {   // in the usual order, with separators only between things
+        const now = dock.everything().filter(i => i.kind === "separator" || ids.includes(i.id));
+        dock.gone = dock.gone.filter(id => !ids.includes(id));
+        dock.setItems(now.filter((i, n) => i.kind !== "separator" || (n && now.slice(n + 1).some(x => x.kind !== "separator") && now[n - 1].kind !== "separator")));
+        tell();
+    };
+    // While a phone's keyboard is open, the dock stands on top of it.
+    const seen = window.visualViewport, lift = () => { const under = innerHeight - seen.height - seen.offsetTop; stage.style.bottom = seen.scale === 1 && under > 120 ? under + "px" : "" };
+    seen?.addEventListener("resize", lift); seen?.addEventListener("scroll", lift);
     small.addEventListener("change", dock.restore);
 }
 

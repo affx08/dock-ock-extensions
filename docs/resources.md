@@ -13,7 +13,7 @@ In a downloaded starter, change `yourname` and the name in `extension.json` firs
 
 ## Tools
 
-- The [dock builder](../builder/) turns choices into a style you can copy.
+- The [playground](../playground/) turns choices into a style you can copy.
 - `dock-ock ext shot` takes pictures of your widget. All commands are on [Command line](command-line.md).
 
 ## Measurements

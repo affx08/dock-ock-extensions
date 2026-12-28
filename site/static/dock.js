@@ -36,7 +36,7 @@ export function resolve(style = {}, dark, accent) {
 export class Dock {
     // items: { id, name, kind: "app" | "widget" | "separator", span, draw(el), click(dock), panel(el, dock), windows }
     constructor(root, { items, style, dark = false, accent = "#007455", edge = "bottom", window: whole = false }) {
-        Object.assign(this, { root, dark, accent, edge, hide: false, inside: false, at: 0, t: 0, shown: 1, spread: 1, hot: -1, last: 0, frameId: 0, opened: null, drag: null });
+        Object.assign(this, { root, whole, dark, accent, edge, hide: false, inside: false, at: 0, t: 0, shown: 1, spread: 1, hot: -1, last: 0, frameId: 0, opened: null, drag: null });
         this.el = make("div", "dk", root);
         this.plates = make("div", "dk-plates", this.el);
         this.row = make("div", "dk-row", this.el);
@@ -48,11 +48,13 @@ export class Dock {
         this.setStyle(style);
         const surface = whole ? window : root;
         surface.addEventListener("pointermove", e => this.moved(e), { passive: true });
-        (whole ? document.documentElement : root).addEventListener("pointerleave", () => this.leave());
+        (whole ? document.documentElement : root).addEventListener("pointerleave", e => e.pointerType === "touch" || this.leave());
+        if (whole) window.addEventListener("pointerdown", e => this.reached(e));
+        this.row.addEventListener("contextmenu", e => { if (this.touch || this.drag) e.preventDefault() });   // holding an icon picks it up
         this.el.addEventListener("pointerdown", e => this.pressed(e));
         this.row.addEventListener("dragstart", e => e.preventDefault());   // selected text would start a drag of its own
         window.addEventListener("pointerup", e => this.released(e));
-        window.addEventListener("pointercancel", () => { this.drag = null; this.leave() });
+        window.addEventListener("pointercancel", () => { clearTimeout(this.hold); this.drag?.item.el.classList.remove("held"); this.drag = null; this.touch = false; this.leave() });
         this.row.addEventListener("keydown", e => this.keyed(e));
         this.row.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) this.point(this.items.findIndex(i => i.el === e.target)) });
         this.row.addEventListener("focusout", () => { if (this.byKey) { this.byKey = false; this.leave() } });
@@ -135,7 +137,8 @@ export class Dock {
         const length = i => i.kind === "separator" ? (s.shape === "islands" ? 0.34 : 0.2) * s.size.icon : s.size.icon * (this.vertical ? 1 : i.span);
         const total = this.items.reduce((sum, i, n) => sum + length(i) + (n ? s.size.spacing : 0), 0);
         const flush = s.shape === "bar" || s.shape === "notch";
-        const fit = Math.min(1, (long - 24) / (total + 2 * s.size.padding + (s.shape === "notch" ? 36 : 0)));
+        const across = this.vertical ? this.root.clientWidth : this.root.clientHeight;
+        const fit = Math.min(this.whole && across < 480 && !this.vertical ? 0.72 : 1, (long - 24) / (total + 2 * s.size.padding + (s.shape === "notch" ? 36 : 0)));
         const icon = s.size.icon * fit, gap = s.size.spacing * fit, pad = s.size.padding * fit;
         let at = (long - total * fit) / 2;
         for (const i of this.items) { i.rest = at; i.len = length(i) * fit; at += i.len + gap }
@@ -367,6 +370,11 @@ export class Dock {
         this.close();
         item.click?.(this);
     }
+    replay() {   // shows how the dock appears
+        this.close();
+        this.shown = 0;
+        this.wake();
+    }
     launch(id, then) {
         const item = this.items.find(i => i.id === id), kind = this.s.launch;
         if (!item || kind === "none" || calm.matches) return then?.();
@@ -387,6 +395,7 @@ export class Dock {
         this.at = p.along; this.byKey = false;
         this.cross = this.vertical ? p.x : p.y;
         if (this.drag) return this.dragging(p);
+        if (this.touch && Math.hypot(p.x - this.touch.x, p.y - this.touch.y) > 9) clearTimeout(this.hold);
         const reach = this.hide && this.shown < 0.3 ? 14 : m.edge + m.thick + (this.inside ? Math.max(m.grown - m.icon, 6) + m.bend : m.bend);
         const small = this.s.shape === "compact" && this.spread < 0.3, mid = m.long / 2;
         const from = small ? mid - 60 : this.s.shape === "bar" ? 0 : (this.base?.first ?? m.start) - m.pad - 6, to = small ? mid + 60 : this.s.shape === "bar" ? m.long : (this.base?.end ?? m.start + m.total) + m.pad + 6;
@@ -394,6 +403,13 @@ export class Dock {
         const inside = !inPanel && p.across >= -2 && p.across <= reach && p.along >= from && p.along <= to;
         if (inside || this.inside) this.wake();
         this.inside = inside;
+    }
+    reached(e) {   // a finger has no pointer to rest on the edge: touching it brings a hidden dock back, touching the page sends it away
+        if (!this.hide || !this.m || e.pointerType !== "touch" || this.el.contains(e.target)) return;
+        const p = this.where(e);
+        this.inside = this.shown < 0.3 && p.across <= 36;
+        if (this.inside) this.at = p.along;
+        this.wake();
     }
     leave() { if (this.inside && !this.drag?.moving) { this.inside = false; this.wake() } }
     point(n) {   // from the keyboard
@@ -421,7 +437,17 @@ export class Dock {
         this.dragged = false;
         if (e.pointerType === "touch") {   // slide a finger along the dock, and let go on the one you want
             if (e.target.closest(".dk-panel")) return;
-            this.touch = true;
+            this.touch = { x: p.x, y: p.y };
+            clearTimeout(this.hold);
+            this.hold = setTimeout(() => {
+                const held = this.touch && this.items[this.hot];
+                if (!held) return;
+                this.drag = { item: held, x0: p.x, y0: p.y, moving: false };
+                this.touch = false; this.inside = false;
+                held.el.classList.add("held");
+                navigator.vibrate?.(10);
+                this.wake();
+            }, 420);
             this.at = p.along; this.cross = this.vertical ? p.x : p.y; this.inside = true;
             if (e.target.hasPointerCapture?.(e.pointerId)) e.target.releasePointerCapture(e.pointerId);
             return this.frame(performance.now());   // a quick tap can end before the next frame
@@ -448,6 +474,7 @@ export class Dock {
         this.wake();
     }
     released(e) {
+        clearTimeout(this.hold);
         if (this.touch) {
             this.touch = false;
             const item = this.items[this.hot];
@@ -457,10 +484,10 @@ export class Dock {
         }
         const d = this.drag;
         this.drag = null;
+        d?.item.el.classList.remove("held");
         if (!d?.moving) return;
         this.dragged = true;
         setTimeout(() => this.dragged = false);
-        d.item.el.classList.remove("held");
         d.item.slide = (this.vertical ? d.y : d.x) - d.item.rest - d.item.len / 2;
         if (d.away && !d.item.keep) {
             const rest = new Map(this.items.map(i => [i, i.rest]));

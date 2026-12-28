@@ -2,13 +2,13 @@
   <svg class="ock" viewBox="0 0 764 516" aria-hidden="true"><use class="body" href="ock.svg#body"/><use class="eyes" href="ock.svg#eyes"/></svg>
   <h1 class="stretch"><span>The dock that</span> <span>changes its skin</span></h1>
   <p class="lead">A dock for KDE Plasma that you can shape, dress and fill with widgets other people made. The one at the bottom of this page works, so go ahead and use it.</p>
-  <fieldset class="picker"><legend class="skip">Pick a dock</legend><div></div><p id="about-dock" aria-live="polite"></p></fieldset>
+  <fieldset class="picker"><legend class="skip">Pick a dock</legend><div class="scroll"></div><p id="about-dock" aria-live="polite"></p></fieldset>
   <p class="go">{{get}}</p>
 </section>
 
 <section class="band mix">
-  <header><h2>Or grow your own</h2><p>Six shapes, seven materials, seven ways to answer the pointer. Turn anything and watch the dock below. What you end up with is a real dock file: copy it, and it’s ready for Dock-Ock.</p></header>
-  {{builder}}
+  <header><h2>Or grow your own</h2><p>Six shapes, seven materials, seven ways to answer the pointer. Turn anything and watch the dock below. The playground has colours, sizes and much more, and the app goes further still.</p></header>
+  {{play}}
 </section>
 
 <section class="band widgets">
@@ -25,10 +25,10 @@
 </section>
 
 <section class="band manners">
-  <header><h2>It knows where to sit</h2><p>Drag its icons around to reorder them, or drag one far off the dock to let go of it. The trash gives it back.</p></header>
+  <header><h2>It knows where to sit</h2><p>Drag its icons around to reorder them, or drag one far off the dock to let go of it. With a finger, hold an icon first. The trash gives it back.</p></header>
   <div class="try">
     <fieldset class="chips"><legend>Side of the screen</legend><label><input type="radio" name="edge" value="left"><span>Left</span></label><label><input type="radio" name="edge" value="bottom" checked><span>Bottom</span></label><label><input type="radio" name="edge" value="right"><span>Right</span></label></fieldset>
-    <label class="switch"><input type="checkbox" id="hide" role="switch"><span>Hide until the pointer reaches the edge</span></label>
+    <label class="switch"><input type="checkbox" id="hide" role="switch"><span>Hide until you reach for the edge</span></label>
   </div>
   <p class="aside">These need a desktop, so they’re only in the app:</p>
   <dl>
@@ -77,5 +77,5 @@
 <section class="last">
   <svg class="ock" viewBox="0 0 764 516" aria-hidden="true"><use class="body" href="ock.svg#body"/><use class="eyes" href="ock.svg#eyes"/></svg>
   <h2>What will yours look like?</h2>
-  <p class="go"><a class="button" href="builder/">Open the dock builder</a> <a class="button quiet" href="docs/first-dock.html">Make your first dock</a></p>
+  <p class="go"><a class="button" href="playground/">Open the playground</a> <a class="button quiet" href="docs/first-dock.html">Make your first dock</a></p>
 </section>

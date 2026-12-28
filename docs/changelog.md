@@ -13,4 +13,4 @@ What changed in the API and in the marketplace. New at the top.
 
 **The marketplace.** Ten extensions to begin with, six widgets and four docks. Submissions go through [GitHub](publish.md).
 
-**The website.** Docks can be tried on right here, and the [dock builder](../builder/) writes the style for you.
+**The website.** Docks can be tried on right here, and the [playground](../playground/) writes the style for you.

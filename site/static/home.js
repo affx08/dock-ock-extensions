@@ -1,16 +1,6 @@
-import { chosen, dock, wear } from "./site.js";
-import { docks } from "./docks.js";
+import { dock, wear } from "./site.js";
+import "./picker.js";
 
-// ---- pick a dock ----------------------------------------------------------------------------------------
-const picker = document.querySelector(".picker div");
-picker.innerHTML = docks.map(d => `<label style="--c:${d.skin.ground};--p:${d.skin.pop}"><input type="radio" name="dock" value="${d.id}"><span>${d.name}</span></label>`).join("");
-const about = document.getElementById("about-dock");
-const mark = () => { const now = chosen(); for (const r of picker.querySelectorAll("input")) r.checked = r.value === now.id; about.textContent = now.about ?? "A mix of your own" };
-let last = null;
-picker.addEventListener("pointerdown", e => last = { x: e.clientX, y: e.clientY });
-picker.addEventListener("input", e => { wear(docks.find(d => d.id === e.target.value), last); last = null });
-document.addEventListener("dockchange", mark);
-mark();
 document.addEventListener("click", e => {
     const button = e.target.closest("[data-try]");
     if (button) wear(JSON.parse(button.dataset.try), { x: e.clientX, y: e.clientY });
@@ -59,12 +49,11 @@ openers.forEach(b => {
     b.addEventListener("click", () => {
         const id = b.dataset.open;
         if (dock.opened?.item.id === id) return dock.close();
-        if (!dock.items.some(i => i.id === id)) { dock.gone = dock.gone.filter(g => g !== id); dock.restore() }
+        if (!dock.items.some(i => i.id === id)) { dock.choose([...dock.items.map(i => i.id), id]) }
         dock.open(id, { focus: b.matches(":focus-visible") });
     });
 });
 dock.onopen = id => openers.forEach(b => b.setAttribute("aria-pressed", b.dataset.open === id));
 dock.onclose = () => openers.forEach(b => b.setAttribute("aria-pressed", "false"));
-for (const b of openers) if (!dock.items.some(i => i.id === b.dataset.open)) b.closest("li").hidden = true;   // phones have a shorter dock
 document.querySelectorAll('[name="edge"]').forEach(r => r.addEventListener("change", () => { dock.setEdge(r.value); document.body.dataset.edge = r.value }));
 document.getElementById("hide").addEventListener("change", e => { dock.hide = e.target.checked; dock.wake() });

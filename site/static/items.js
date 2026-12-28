@@ -10,7 +10,7 @@ const keep = {
     get(key, otherwise) { try { return JSON.parse(localStorage.getItem("dock-ock." + key)) ?? otherwise } catch { return otherwise } },
     set(key, value) { try { localStorage.setItem("dock-ock." + key, JSON.stringify(value)) } catch {} }
 };
-const every = (ms, run) => { run(); setInterval(() => document.hidden || run(), ms) };
+const every = (ms, run, el) => { run(); const t = setInterval(() => el && !el.isConnected ? clearInterval(t) : document.hidden || run(), ms) };
 const day = new Intl.DateTimeFormat(undefined, { weekday: "long" }), monthYear = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric" });
 const time = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
 
@@ -148,7 +148,7 @@ function weatherPanel(box) {
     });
 }
 
-const places = [["Marketplace", "marketplace/", "icons/marketplace.svg"], ["Guides", "docs/", "icons/guides.svg"], ["Dock builder", "builder/", "icons/builder.svg"], ["First widget", "docs/first-widget.html", "icons/guides.svg"], ["First dock", "docs/first-dock.html", "icons/guides.svg"], ["Tiles", "docs/api-widget.html", "icons/guides.svg"], ["Permissions", "docs/permissions.html", "icons/guides.svg"], ["Recipes", "docs/recipes.html", "icons/guides.svg"], ["Publishing", "docs/publish.html", "icons/guides.svg"], ["Resources", "docs/resources.html", "icons/folder.svg"]];
+const places = [["Marketplace", "marketplace/", "icons/marketplace.svg"], ["Guides", "docs/", "icons/guides.svg"], ["Playground", "playground/", "icons/playground.svg"], ["First widget", "docs/first-widget.html", "icons/guides.svg"], ["First dock", "docs/first-dock.html", "icons/guides.svg"], ["Tiles", "docs/api-widget.html", "icons/guides.svg"], ["Permissions", "docs/permissions.html", "icons/guides.svg"], ["Recipes", "docs/recipes.html", "icons/guides.svg"], ["Publishing", "docs/publish.html", "icons/guides.svg"], ["Resources", "docs/resources.html", "icons/folder.svg"]];
 function appsPanel(box) {
     box.style.width = "340px";
     box.innerHTML = '<input type="search" aria-label="Find a page" placeholder="Find a page"><div class="apps"></div>';
@@ -167,7 +167,7 @@ function folderPanel(box) {
 function trashPanel(box, dock) {
     box.style.width = "240px";
     const gone = dock.gone?.length ?? 0;
-    box.innerHTML = gone ? `<p>${gone === 1 ? "One icon" : gone + " icons"} pulled off the dock.</p><div class="row"><button type="button" class="main">Put ${gone === 1 ? "it" : "them"} back</button></div>` : "<p>Drag an icon off the dock to remove it. You can put it back here.</p>";
+    box.innerHTML = gone ? `<p>${gone === 1 ? "One icon" : gone + " icons"} pulled off the dock.</p><div class="row"><button type="button" class="main">Put ${gone === 1 ? "it" : "them"} back</button></div>` : "<p>Drag an icon off the dock to remove it. With a finger, hold it first. You can put it back here.</p>";
     const button = box.querySelector("button");
     if (button) button.onclick = () => dock.restore();
 }
@@ -181,19 +181,19 @@ export function items({ small = false, repo }) {
         { id: "applications", name: "Applications", short: "Apps", kind: "app", draw: picture("icons/applications.svg"), panel: appsPanel },
         page("marketplace", "Marketplace", "icons/marketplace.svg", "marketplace/"),
         page("guides", "Guides", "icons/guides.svg", "docs/"),
-        { ...page("builder", "Dock builder", "icons/builder.svg", "builder/"), short: "Builder" },
+        page("playground", "Playground", "icons/playground.svg", "playground/"),
         { ...page("code", "Extensions on GitHub", "icons/code.svg", repo), short: "GitHub", large: true },
         gap("a"),
         { id: "clock", name: "Clock", kind: "widget", tip: () => time.format(new Date()), panel: clockPanel, draw(el) {
             const hand = (angle, length, width, color) => `<path d="M128 ${128 + width}V${128 - length}" stroke="${color}" stroke-width="${width}" stroke-linecap="round" transform="rotate(${angle} 128 128)"/>`;
             every(1000, () => { const n = new Date(), h = n.getHours(), m = n.getMinutes(), s = n.getSeconds();
-                el.innerHTML = svg(face() + `<circle cx="128" cy="128" r="92" fill="#FBFBFD"/>${Array.from({ length: 12 }, (_, i) => `<path d="M128 46v${i % 3 ? 7 : 14}" stroke="#1D1D1F" stroke-width="${i % 3 ? 4 : 6}" transform="rotate(${i * 30} 128 128)"/>`).join("")}` + hand(h * 30 + m / 2, 44, 10, "#1D1D1F") + hand(m * 6 + s / 10, 66, 8, "#1D1D1F") + hand(s * 6, 74, 4, "#FF7A0A") + '<circle cx="128" cy="128" r="8" fill="#FF7A0A"/>') });
+                el.innerHTML = svg(face() + `<circle cx="128" cy="128" r="92" fill="#FBFBFD"/>${Array.from({ length: 12 }, (_, i) => `<path d="M128 46v${i % 3 ? 7 : 14}" stroke="#1D1D1F" stroke-width="${i % 3 ? 4 : 6}" transform="rotate(${i * 30} 128 128)"/>`).join("")}` + hand(h * 30 + m / 2, 44, 10, "#1D1D1F") + hand(m * 6 + s / 10, 66, 8, "#1D1D1F") + hand(s * 6, 74, 4, "#FF7A0A") + '<circle cx="128" cy="128" r="8" fill="#FF7A0A"/>') }, el);
         } },
         { id: "calendar", name: "Calendar", kind: "widget", panel: calendarPanel, tip: () => new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }), draw(el) {
-            every(60000, () => { const n = new Date(); el.innerHTML = svg(`<rect x="16" y="16" width="224" height="224" rx="54" fill="#fff"/><path d="M16 88V70a54 54 0 0 1 54-54h116a54 54 0 0 1 54 54v18z" fill="#F0443A"/><text x="128" y="70" text-anchor="middle" font-size="40" font-weight="700" fill="#fff">${n.toLocaleDateString(undefined, { weekday: "short" })}</text><text x="128" y="198" text-anchor="middle" font-size="116" font-weight="600" fill="#1D1D1F">${n.getDate()}</text>`) });
+            every(60000, () => { const n = new Date(); el.innerHTML = svg(`<rect x="16" y="16" width="224" height="224" rx="54" fill="#fff"/><path d="M16 88V70a54 54 0 0 1 54-54h116a54 54 0 0 1 54 54v18z" fill="#F0443A"/><text x="128" y="70" text-anchor="middle" font-size="40" font-weight="700" fill="#fff">${n.toLocaleDateString(undefined, { weekday: "short" })}</text><text x="128" y="198" text-anchor="middle" font-size="116" font-weight="600" fill="#1D1D1F">${n.getDate()}</text>`) }, el);
         } },
         { id: "timer", name: "Focus timer", short: "Timer", kind: "widget", panel: timerPanel, tip: () => `Focus: ${Math.ceil(timer.remaining / 60000)} min left`, draw(el) { follow(timer, () => { el.innerHTML = svg(face() + ring(72, timer.remaining / timer.whole, "#FF4D42") + `<text x="128" y="153" text-anchor="middle" font-size="70" font-weight="700" fill="#fff" fill-opacity="${timer.end ? 1 : 0.7}">${Math.ceil(timer.remaining / 60000)}</text>`) }) } },
-        { id: "year", name: "Year progress", short: "Year", kind: "widget", large: true, panel: yearPanel, tip: () => Math.floor(passed().year * 100) + "% of " + new Date().getFullYear(), draw(el) { every(60000, () => { const p = passed(); el.innerHTML = svg(face() + ring(86, p.year, "#FF9F0A", 17) + ring(61, p.month, "#2F8CFF", 17) + ring(36, p.day, "#30D158", 17)) }) } },
+        { id: "year", name: "Year progress", short: "Year", kind: "widget", large: true, panel: yearPanel, tip: () => Math.floor(passed().year * 100) + "% of " + new Date().getFullYear(), draw(el) { every(60000, () => { const p = passed(); el.innerHTML = svg(face() + ring(86, p.year, "#FF9F0A", 17) + ring(61, p.month, "#2F8CFF", 17) + ring(36, p.day, "#30D158", 17)) }, el) } },
         { id: "weather", name: "Weather", kind: "widget", large: true, panel: weatherPanel, tip: () => weather.now ? `${weather.now.town}: ${sky(weather.now.code)}, ${weather.now.temp}°` : "Weather: choose a town", draw(el) { follow(weather, () => { el.innerHTML = svg(face("#4FA3E8", "#2C6FC0") + (weather.now ? `<text x="134" y="160" text-anchor="middle" font-size="92" font-weight="600" fill="#fff">${weather.now.temp}°</text>` : '<circle cx="104" cy="104" r="36" fill="#FFD60A"/><path d="M92 184a34 34 0 0 1 4-68 46 46 0 0 1 88 12 28 28 0 0 1-4 56z" fill="#fff"/>')) }) } },
         { id: "note", name: "Sticky note", short: "Note", kind: "widget", panel: notePanel, bare: true, draw: picture("icons/note.svg") },
         { id: "music", name: "Now playing", kind: "widget", span: 2.6, large: true, panel: musicPanel, tip: () => tune.playing ? "Playing: Eight notes for eight arms" : "Nothing playing. Click to start a tune", draw(el, dock) {
@@ -211,4 +211,4 @@ export function items({ small = false, repo }) {
 }
 
 // A few still icons, for the small docks shown on pictures and cards.
-export const samples = () => [page("marketplace", "Marketplace", "icons/marketplace.svg", "marketplace/"), page("guides", "Guides", "icons/guides.svg", "docs/"), page("builder", "Dock builder", "icons/builder.svg", "builder/"), gap("a"), { id: "note", name: "Sticky note", kind: "widget", draw: picture("icons/note.svg") }, { id: "folder", name: "Files", kind: "app", draw: picture("icons/folder.svg") }, { id: "trash", name: "Trash", kind: "app", draw: picture("icons/trash.svg") }].map((i, n) => ({ ...i, click() {}, windows: n < 2 ? n + 1 : 0 }));
+export const samples = () => [page("marketplace", "Marketplace", "icons/marketplace.svg", "marketplace/"), page("guides", "Guides", "icons/guides.svg", "docs/"), page("playground", "Playground", "icons/playground.svg", "playground/"), gap("a"), { id: "note", name: "Sticky note", kind: "widget", draw: picture("icons/note.svg") }, { id: "folder", name: "Files", kind: "app", draw: picture("icons/folder.svg") }, { id: "trash", name: "Trash", kind: "app", draw: picture("icons/trash.svg") }].map((i, n) => ({ ...i, click() {}, windows: n < 2 ? n + 1 : 0 }));

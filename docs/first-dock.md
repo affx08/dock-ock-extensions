@@ -12,7 +12,7 @@ Dock-Ock makes a folder for you and tells you where it is. Put your GitHub name 
 
 ## On this website
 
-The [dock builder](../builder/) shows every change on a dock you can touch, and writes the `style` for you. Run `dock-ock ext new night-shift --dock`, then paste it over the one in `extension.json`.
+The [playground](../playground/) shows every change on a dock you can touch, and writes the `style` for you. Run `dock-ock ext new night-shift --dock`, then paste it over the one in `extension.json`.
 
 ## By hand
 

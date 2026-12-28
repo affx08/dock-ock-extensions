@@ -1,4 +1,4 @@
-// Builds the website: landing page, marketplace, dock builder and guides. Called by build.mjs.
+// Builds the website: landing page, marketplace, playground and guides. Called by build.mjs.
 import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
@@ -61,7 +61,12 @@ export function buildSite({ at, dist, read, write, zip, filesIn, extensions, sit
         const mine = e.permissions.filter(x => x.split(":")[0] === key);
         return mine.length ? `<li><b>${escape(p.title)}</b><span>${escape(p.takesHost ? "Connects to " + mine.map(x => x.slice(key.length + 1)).map(h => h === "*" ? "any site you name" : h).join(" and ") : p.detail)}</span></li>` : "";
     }).join("") : "<li><b>Nothing</b><span>It draws itself and remembers its own settings</span></li>";
-    const builder = full => `<div class="builder"${full ? " data-full" : ""}><div class="controls"></div><div class="result"><figure class="code"><figcaption>extension.json</figcaption><pre tabindex="0" aria-label="Your dock’s style"><code></code></pre><button type="button" data-copy="">Copy</button></figure><div class="row"><button type="button" class="button pop" data-surprise>Surprise me</button></div></div><script type="application/json" id="dock-rules">${json(rules.dock)}</script></div>`;
+    const ruleset = `<script type="application/json" id="dock-rules">${json(rules.dock)}</script>`;
+    const play = {
+        short: `<div class="play short"><div class="controls"></div><div class="row"><button type="button" class="button pop" data-surprise>Surprise me</button><a class="button" href="playground/">Open the playground</a></div>${ruleset}</div>`,
+        full: `<div class="split"><div class="bench"><div class="tabs scroll" role="tablist" aria-label="What to change"></div><div class="controls"></div></div>
+<div class="result"><h2>Keep it</h2><p>This is your dock as text. Put it in an <a href="../docs/first-dock.html">extension</a> to use it in the app, or send somebody the link.</p><p data-light hidden>The moving light isn’t part of it. That’s a <a href="../docs/dock-shaders.html">file of its own</a>.</p><figure class="code"><figcaption>extension.json</figcaption><pre tabindex="0" aria-label="Your dock’s style"><code></code></pre><button type="button" data-copy="">Copy</button></figure><div class="row"><button type="button" class="button quiet" data-link>Copy a link to it</button></div></div>${ruleset}</div>`
+    };
 
     // ---- landing page -------------------------------------------------------------------------------------------
     const sample = `import QtQuick
@@ -94,19 +99,20 @@ Api.Widget {
 }`;
     const featured = extensions.filter(e => e.docks);
     const home = {
-        builder: builder(false), sample: figure(sample, "qml", "Tile.qml"), asks: `<ul>${asks(byId["dockock.weather"])}</ul>`,
+        play: play.short, sample: figure(sample, "qml", "Tile.qml"), asks: `<ul>${asks(byId["dockock.weather"])}</ul>`,
         shelf: `<ul class="cards">${featured.map(e => card(e, "")).join("")}</ul>`,
         get: (site.download ? `<a class="button" href="${escape(site.download)}">Get Dock-Ock</a> ` : "") + `<a class="button${site.download ? " quiet" : ""}" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/">Make your own</a>` + (site.download ? "" : "<small>You can’t download Dock-Ock yet. The marketplace and the guides are already open.</small>"),
         "cmd-new": figure("dock-ock ext new water-count", "sh"), "cmd-dev": figure("dock-ock ext dev water-count", "sh"), "cmd-check": figure("dock-ock ext check water-count", "sh")
     };
     page("index.html", {
         title: "Dock-Ock, the dock that changes its skin", description: "A dock for KDE Plasma that you can make your own: pick its shape, what it’s made of and how it moves, and add widgets other people made.",
-        name: "home", scripts: ["home.js", "builder.js", "cards.js"],
+        name: "home", scripts: ["home.js", "play.js", "cards.js"],
         // The app's links to an extension look like #/its-id.
         body: `<script>if (location.hash.startsWith("#/")) location.replace("marketplace/" + encodeURIComponent(location.hash.slice(2)) + ".html")</script>\n` + read(at("site/home.html")).replace(/\{\{([\w-]+)\}\}/g, (all, k) => home[k] ?? missing(all))
     });
-    page("builder/index.html", { title: "Dock builder · Dock-Ock", description: "Put a dock together from shapes, materials and movements, and copy it into an extension.", name: "builder", scripts: ["builder.js"], body: read(at("site/builder.html")).replace("{{builder}}", builder(true)).replaceAll("{{up}}", "../") });
-    search.push({ title: "Dock builder", page: "Dock builder", text: "Put a dock together and copy its style", url: "builder/", first: true });
+    const more = extensions.map(tryOn).filter(Boolean).map(d => { const c = v => typeof v === "object" ? v.light : v; return { ...d, colours: [c(d.style.color) ?? "#DDDDE4", c(d.style.indicatorColor ?? d.style.glow ?? d.style.border) ?? "#FFFFFF"].map(v => v.slice(0, 7)) } });
+    page("playground/index.html", { title: "Playground · Dock-Ock", description: "Play with a working dock: change its shape, what it’s made of, how it moves and what’s in it.", name: "playground", scripts: ["picker.js", "play.js"], body: read(at("site/playground.html")).replace("{{play}}", play.full).replace("{{more}}", escape(JSON.stringify(more))) });
+    search.push({ title: "Playground", page: "Playground", text: "Play with a working dock and build your own style", url: "playground/", first: true });
 
     // ---- marketplace -----------------------------------------------------------------------------------------------
     const included = JSON.parse(read(at("site/included.json"))), categories = rules.categories.filter(c => c !== "Docks" && extensions.some(e => e.category === c));
@@ -176,7 +182,7 @@ ${prefs.length ? `<h2>What you can change</h2><ul class="plain">${prefs.map(p =>
             toc.push({ id, html, depth });
             return `<h${depth} id="${id}">${html}<a class="hash" href="#${id}" aria-label="Link to this part">#</a></h${depth}>\n`;
         },
-        table(token) { const row = (cells, tag) => `<tr>${cells.map(c => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`).join("")}</tr>`; return `<div class="table" tabindex="0"><table><thead>${row(token.header, "th")}</thead><tbody>${token.rows.map(r => row(r, "td")).join("")}</tbody></table></div>\n` },
+        table(token) { const names = token.header.map(c => plain(this.parser.parseInline(c.tokens))), row = (cells, tag) => `<tr>${cells.map((c, i) => `<${tag}${tag === "td" && i > 0 && cells.length > 2 ? ` data-name="${escape(names[i])}"` : ""}>${this.parser.parseInline(c.tokens)}</${tag}>`).join("")}</tr>`; return `<div class="table" tabindex="0"><table><thead>${row(token.header, "th")}</thead><tbody>${token.rows.map(r => row(r, "td")).join("")}</tbody></table></div>\n` },
         code({ text, lang = "" }) { const [kind, title] = lang.split(" "); return figure(text, kind, title) },
         image({ href, text }) { const e = byId[href.slice(5)] ?? missing(href); return `<img src="../${e.screenshots[0]}" alt="${escape(text)}">` },
         paragraph({ tokens }) { const html = this.parser.parseInline(tokens); return html.startsWith("<img") ? `<figure class="shotpic">${html}</figure>\n` : `<p>${html}</p>\n` },
@@ -204,7 +210,7 @@ ${prefs.length ? `<h2>What you can change</h2><ul class="plain">${prefs.map(p =>
         const parts = html.split(/<h[23] id="([^"]+)">/);
         for (let p = 1; p < parts.length; p += 2) search.push({ title: plain(parts[p + 1].split("<a class=\"hash\"")[0]), page: titles[name], text: plain(parts[p + 1].replace(/^[\s\S]*?<\/h[23]>/, "").replace(/<button[\s\S]*?<\/button>/g, " ").replace(/<\/(td|th|li|p)>/g, " ")).replace(/\s+/g, " ").trim().slice(0, 600), url: `docs/${name}.html#${parts[p]}` });
     }
-    for (const [old, now] of Object.entries(site.moved)) write(`docs/${old}.html`, `<!doctype html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url=${now}.html"><link rel="canonical" href="${now}.html"><a href="${now}.html">This page has moved</a>`);
+    for (const [old, now] of [...Object.entries(site.moved).map(([a, b]) => [`docs/${a}.html`, b + ".html"]), ["builder/index.html", "../playground/"]]) write(old, `<!doctype html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url=${now}"><link rel="canonical" href="${now}"><a href="${now}">This page has moved</a>`);
     write("search.json", JSON.stringify(search));
 
     // For language models: the list of pages, and all guides in one file.
@@ -220,7 +226,7 @@ ${prefs.length ? `<h2>What you can change</h2><ul class="plain">${prefs.map(p =>
     write("downloads/icon-template.svg", read(at("templates/icon-template.svg")));
     page("404.html", { title: "Page not found · Dock-Ock", description: "This page isn’t here", up: site.url, body: `<section class="lost"><h1>This page isn’t here</h1><p>It may have moved, or the address has a mistake in it.</p><p class="go"><a class="button" href="${site.url}">Go to the start</a> <a class="button quiet" href="${site.url}marketplace/">Browse the marketplace</a></p></section>` });
     for (const f of filesIn(at("site/static"))) write(f, fs.readFileSync(at("site/static", f)));
-    write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "marketplace/", "builder/", ...extensions.map(e => `marketplace/${e.id}.html`), ...guides.map(g => `docs/${g}.html`)].map(u => `<url><loc>${site.url}${u}</loc></url>`).join("")}</urlset>\n`);
+    write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "marketplace/", "playground/", ...extensions.map(e => `marketplace/${e.id}.html`), ...guides.map(g => `docs/${g}.html`)].map(u => `<url><loc>${site.url}${u}</loc></url>`).join("")}</urlset>\n`);
     return pages;
 }
 function missing(what) { throw new Error("The website needs something that isn't there: " + what) }
