@@ -44,9 +44,10 @@ function zip(files) {
 }
 
 function compileShader(source, out) {
+    // What --qt6 stands for; the qsb in Ubuntu 24.04 doesn't know that option yet.
     const tools = [process.env.QSB, "qsb", "/usr/lib/qt6/bin/qsb", "/usr/lib64/qt6/bin/qsb"].filter(Boolean);
     for (const tool of tools)
-        try { return execFileSync(tool, ["--qt6", "-o", out, source], { stdio: ["ignore", "ignore", "pipe"] }) }
+        try { return execFileSync(tool, ["--glsl", "100 es,120,150", "--hlsl", "50", "--msl", "12", "-o", out, source], { stdio: ["ignore", "ignore", "pipe"] }) }
         catch (e) { if (e.code !== "ENOENT") throw new Error(`${source}: ${e.stderr}`) }
     throw new Error("Docks with a shader need Qt's qsb tool (Ubuntu: qt6-shader-baker)");
 }
