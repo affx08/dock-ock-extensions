@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Report a security problem privately
+    url: https://github.com/affx08/dock-ock-extensions/security/advisories/new
+    about: Only we can read it, so nobody can misuse it before it's fixed
   - name: Questions people ask
     url: https://affx08.github.io/dock-ock-extensions/docs/questions.html
     about: Your answer may already be here

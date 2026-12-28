@@ -69,6 +69,8 @@ On GitHub, where Affan, who makes Dock-Ock, gets a message about it. You need a 
 - [Suggest an idea]({{repo}}/issues/new?template=idea.yml)
 - [Something else]({{repo}}/issues/new?template=other.yml)
 
+If you found a way to do harm with Dock-Ock or an extension, [report it privately]({{repo}}/security/advisories/new). Only we can read that, so nobody can misuse it before it's fixed.
+
 If a widget or a dock from the marketplace is broken, use **Report a problem** on its page in the [marketplace](../marketplace/).
 
 ## Who is Affan?
