@@ -43,14 +43,15 @@ if (!calm.matches) addEventListener("pointermove", e => eyes.forEach(eye => {
 }), { passive: true });
 
 // ---- sections that work the dock ----------------------------------------------------------------------------------
-const openers = document.querySelectorAll("[data-open]");
+const openers = document.querySelectorAll("[data-open]"), phone = matchMedia("(max-width: 700px)");
+let guest = null;   // a phone's dock has room for one more, so the next one takes its place
 openers.forEach(b => {
     b.dataset.panel = "";
     b.addEventListener("click", () => {
         const id = b.dataset.open;
         dock.putAway(false);
         if (dock.opened?.item.id === id) return dock.close();
-        if (!dock.items.some(i => i.id === id)) { dock.choose([...dock.items.map(i => i.id), id]) }
+        if (!dock.items.some(i => i.id === id)) { dock.choose([...dock.items.map(i => i.id).filter(i => !phone.matches || i !== guest), id]); guest = id }
         dock.open(id, { focus: b.matches(":focus-visible") });
     });
 });

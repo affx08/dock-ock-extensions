@@ -138,13 +138,15 @@ export class Dock {
         const total = this.items.reduce((sum, i, n) => sum + length(i) + (n ? s.size.spacing : 0), 0);
         const flush = s.shape === "bar" || s.shape === "notch";
         const across = this.vertical ? this.root.clientWidth : this.root.clientHeight;
-        // The corner stays free for the button that puts the dock away. On a phone that button is above the dock.
-        const free = !this.whole ? 24 : this.vertical ? 128 : long > 1120 ? 272 : long > 700 ? 128 : 24;
-        const fit = Math.min(this.whole && across < 480 && !this.vertical ? 0.72 : 1, (long - free) / (total + 2 * s.size.padding + (s.shape === "notch" ? 36 : 0)));
+        // The corner stays free for the button that puts the dock away. On a phone the dock is smaller, and moves aside for it.
+        const phone = this.whole && !this.vertical && long <= 700, corner = phone ? 62 + s.size.padding : 0;
+        const free = !this.whole ? 24 : phone ? 72 : this.vertical || long <= 1120 ? 128 : 272;
+        const fit = Math.min(phone || this.whole && across < 480 && !this.vertical ? 0.72 : 1, (long - free) / (total + 2 * s.size.padding + (s.shape === "notch" ? 36 : 0)));
         const icon = s.size.icon * fit, gap = s.size.spacing * fit, pad = s.size.padding * fit;
-        let at = (long - total * fit) / 2;
+        const start = Math.min((long - total * fit) / 2, long - corner - total * fit);
+        let at = start;
         for (const i of this.items) { i.rest = at; i.len = length(i) * fit; at += i.len + gap }
-        return { long, icon, gap, pad, total: total * fit, start: (long - total * fit) / 2, edge: flush ? 0 : s.size.edgeGap, thick: icon + 2 * pad + label * fit, label: label * fit,
+        return { long, icon, gap, pad, total: total * fit, start, edge: flush ? 0 : s.size.edgeGap, thick: icon + 2 * pad + label * fit, label: label * fit,
                  grown: s.hover === "magnify" ? Math.min(Math.max(s.size.magnified, s.size.icon) * fit, icon * 2.2) : icon, bend: s.shape === "arc" ? Math.min(30, total * fit * 0.045) : 0 };
     }
 
@@ -399,7 +401,7 @@ export class Dock {
         if (this.drag) return this.dragging(p);
         if (this.touch && Math.hypot(p.x - this.touch.x, p.y - this.touch.y) > 9) clearTimeout(this.hold);
         const reach = this.hide && this.shown < 0.3 ? 14 : m.edge + m.thick + (this.inside ? Math.max(m.grown - m.icon, 6) + m.bend : m.bend);
-        const small = this.s.shape === "compact" && this.spread < 0.3, mid = m.long / 2;
+        const small = this.s.shape === "compact" && this.spread < 0.3, mid = m.start + m.total / 2;
         const from = small ? mid - 60 : this.s.shape === "bar" ? 0 : (this.base?.first ?? m.start) - m.pad - 6, to = small ? mid + 60 : this.s.shape === "bar" ? m.long : (this.base?.end ?? m.start + m.total) + m.pad + 6;
         const inPanel = this.opened?.box.contains(e.target);
         const inside = !inPanel && p.across >= -2 && p.across <= reach && p.along >= from && p.along <= to;
