@@ -39,8 +39,7 @@ export function buildSite({ at, dist, read, write, zip, filesIn, extensions, sit
     const page = (file, { title, description, body, kind = "", name = "", scripts = [], up = "../".repeat(file.split("/").length - 1) }) => {
         const values = {
             title: escape(title), description: escape(description), body, kind, page: name, up, repo, url: site.url, issues: repo + "/issues",
-            dock: '<div id="dock"></div>\n<button type="button" id="away"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="13" width="15" height="4.5" rx="1.6"/><path d="M6 4.5l4 4 4-4"/></svg><span>Hide dock</span></button>', scripts: scripts.map(s => `<script type="module" src="${up}${s}"></script>`).join("\n"),
-            download: `<a class="button" href="${up}docs/install.html">Get Dock-Ock</a>`
+            dock: '<div id="dock"></div>\n<button type="button" id="away"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="13" width="15" height="4.5" rx="1.6"/><path d="M6 4.5l4 4 4-4"/></svg><span>Hide dock</span></button>', scripts: scripts.map(s => `<script type="module" src="${up}${s}"></script>`).join("\n")
         };
         write(file, layout.replace(/\{\{(\w+)\}\}/g, (_, k) => values[k] ?? ""));
         pages++;
@@ -70,9 +69,7 @@ export function buildSite({ at, dist, read, write, zip, filesIn, extensions, sit
     // ---- landing page -------------------------------------------------------------------------------------------
     const featured = extensions.filter(e => e.docks);
     const home = {
-        asks: `<ul>${asks(byId["dockock.weather"])}</ul>`,
-        shelf: `<ul class="cards">${featured.map(e => card(e, "")).join("")}</ul>`,
-        get: `<a class="button" href="docs/install.html">Get Dock-Ock</a> <a class="button quiet" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/">Read the guides</a><small>Free, for KDE Plasma 6 with Wayland. The first download is for CachyOS, Arch Linux and others like them.</small>`
+        shelf: `<ul class="cards">${featured.map(e => card(e, "")).join("")}</ul>`
     };
     page("index.html", {
         title: "Dock-Ock, the dock that changes its skin", description: "A dock for KDE Plasma that you can make your own: pick its shape, what it’s made of and how it moves, and add widgets other people made.",

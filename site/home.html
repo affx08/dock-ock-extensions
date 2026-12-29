@@ -1,75 +1,52 @@
 <section class="hero">
   <svg class="ock" viewBox="0 0 764 516" aria-hidden="true"><use class="body" href="ock.svg#body"/><use class="eyes" href="ock.svg#eyes"/></svg>
   <h1 class="stretch"><span>The dock that</span> <span>changes its skin</span></h1>
-  <p class="lead">A dock for KDE Plasma that you can shape, dress and fill with <a href="marketplace/">widgets other people made</a>. The one at the bottom of this page works, so go ahead and use it.</p>
-  <fieldset class="picker"><legend class="skip">Pick a dock</legend><div class="scroll"></div><p id="about-dock" aria-live="polite"></p></fieldset>
-  <p class="go">{{get}}</p>
+  <p class="lead">A dock for KDE Plasma that you make your own. The one below works, so go ahead.</p>
+  <p class="go"><a class="button" href="docs/install.html">Get Dock-Ock</a></p>
+  <fieldset class="picker"><legend class="skip">Pick a dock</legend><div class="scroll"></div><p aria-live="polite"></p></fieldset>
 </section>
 
 <section class="band widgets">
-  <header><h2>Every arm holds something</h2><p>Widgets sit between your apps, and most open a panel. These are running in the dock on this page, and you can use every one of them.</p></header>
+  <header><h2>Every arm holds something</h2><p>Press one, and it opens in the dock.</p></header>
   <ul>
-    <li><button type="button" data-open="timer" aria-pressed="false">Focus timer</button><p>Twenty-five minutes of work, counted down on its tile</p></li>
-    <li><button type="button" data-open="calendar" aria-pressed="false">Calendar</button><p>In the app it shows today and the calendars you connect. This one is stuck on a very good day</p></li>
-    <li><button type="button" data-open="weather" aria-pressed="false">Weather</button><p>Name a town and it asks Open-Meteo</p></li>
-    <li><button type="button" data-open="music" aria-pressed="false">Now playing</button><p>In the app it follows any player. Here it plays a tune of its own</p></li>
-    <li><button type="button" data-open="note" aria-pressed="false">Sticky note</button><p>Write one, close the page, come back. It’s still there. We left you a first one</p></li>
-    <li><button type="button" data-open="folder" aria-pressed="false">Folder</button><p>Fans out its newest files. These three are templates you can keep</p></li>
-    <li><button type="button" data-open="applications" aria-pressed="false">Applications</button><p>Type a few letters and press Enter</p></li>
+    <li><button type="button" data-open="timer" aria-pressed="false">Focus timer</button></li>
+    <li><button type="button" data-open="calendar" aria-pressed="false">Calendar</button></li>
+    <li><button type="button" data-open="weather" aria-pressed="false">Weather</button></li>
+    <li><button type="button" data-open="music" aria-pressed="false">Now playing</button></li>
+    <li><button type="button" data-open="note" aria-pressed="false">Sticky note</button></li>
+    <li><button type="button" data-open="folder" aria-pressed="false">Folder</button></li>
+    <li><button type="button" data-open="applications" aria-pressed="false">Applications</button></li>
   </ul>
-  <p class="after">There are more in the <a href="marketplace/">marketplace</a>. If yours is missing, <a href="docs/first-widget.html">make it</a>.</p>
 </section>
 
 <section class="band manners">
-  <header><h2>It knows where to sit</h2><p>Drag its icons around to reorder them, or drag one far off the dock to let go of it. With a finger, hold an icon first. The trash gives it back.</p></header>
-  <div class="try">
-    <fieldset class="chips"><legend>Side of the screen</legend><label><input type="radio" name="edge" value="left"><span>Left</span></label><label><input type="radio" name="edge" value="bottom" checked><span>Bottom</span></label><label><input type="radio" name="edge" value="right"><span>Right</span></label></fieldset>
-    <p>Is it in the way? <b>Hide dock</b>, in the corner, puts it away on every page.</p>
-  </div>
-  <p class="aside">These need a desktop, so they’re only in the app:</p>
-  <dl>
-    <div><dt>See a window before you pick it</dt><dd>Point at an app for live pictures of its windows. Point at a picture and that window shows at full size.</dd></div>
-    <div><dt>Play and pause from the icon</dt><dd>Point at an app that’s playing something and its artwork and controls rise out of the dock.</dd></div>
-    <div><dt>Counts and progress</dt><dd>Unread messages, downloads and copies show on the icon of the app they belong to.</dd></div>
-    <div><dt>Gets out of the way</dt><dd>Hide it always, only when a window needs the space, or only in fullscreen.</dd></div>
-    <div><dt>One screen or all of them</dt><dd>Keep it on the main screen, on every screen, or on the one you’re using.</dd></div>
-    <div><dt>Your icon theme</dt><dd>Icons come from the theme you chose in Plasma, and change with it.</dd></div>
-  </dl>
+  <header><h2>It knows where to sit</h2><p>Move it to another side, or drag its icons around. In the app it <a href="docs/questions.html#what-else-can-the-app-do">does more</a>.</p></header>
+  <fieldset class="chips"><legend class="skip">Side of the screen</legend><label><input type="radio" name="edge" value="left"><span>Left</span></label><label><input type="radio" name="edge" value="bottom" checked><span>Bottom</span></label><label><input type="radio" name="edge" value="right"><span>Right</span></label></fieldset>
 </section>
 
 <section class="band shelf">
-  <header><h2>Try on somebody else’s</h2><p>The <a href="marketplace/">marketplace</a> holds widgets and docks you add with one click from the app’s settings. Docks can be tried right here.</p></header>
+  <header><h2>Try on somebody else’s</h2><p>Docks and widgets you add with one click.</p></header>
   {{shelf}}
-  <p><a class="button" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/first-dock.html">Make your own dock</a></p>
+  <p><a class="button" href="marketplace/">Browse the marketplace</a></p>
 </section>
 
 <section class="full"><div class="band make">
-  <header><h2>Make one yourself</h2><p>Never made anything like this? The guides start from nothing. Take them in this order.</p></header>
-  <ol class="path">
-    <li><a href="docs/setup.html">Get set up</a><p>An editor, a terminal and a few commands</p></li>
-    <li><a href="docs/first-dock.html">Your first dock</a><p>Change words in a file, no code</p></li>
-    <li><a href="docs/qml.html">QML from zero</a><p>The bit of code that widgets need</p></li>
-    <li><a href="docs/first-widget.html">Your first widget</a><p>Step by step, with pictures</p></li>
-    <li><a href="docs/publish.html">Publishing</a><p>Put it in the marketplace</p></li>
-  </ol>
-  <p><a class="button" href="docs/">Read the guides</a> <a class="button quiet" href="playground/">Design a dock in the playground</a></p>
+  <header><h2>Make one yourself</h2><p>Never written code? The guides start from nothing.</p></header>
+  <p><a class="button" href="docs/">Read the guides</a></p>
 </div></section>
 
 <section class="band safe">
-  <header><h2>Strangers stay at arm’s length</h2><p>Widgets come from strangers, so Dock-Ock treats them that way.</p></header>
-  <div class="cols">
-    <ul class="facts">
-      <li><b>A person looks first.</b> Nothing reaches the marketplace until we’ve installed it, used it and read its code. <a href="docs/review.html">How review works</a></li>
-      <li><b>Each one is on its own.</b> A widget runs in a closed-off process. It can’t see your files, your windows or what you type.</li>
-      <li><b>You see what it asks for.</b> Going online, reading the battery, sending a notification: it’s listed before you install, and again if an update wants more. <a href="docs/permissions.html">Every permission</a></li>
-      <li><b>We can pull the plug.</b> If something turns out to be harmful, it stops running everywhere and you’re told why.</li>
-    </ul>
-    <figure class="asks"><figcaption>What <a href="marketplace/dockock.weather.html">Weather</a> asks for</figcaption>{{asks}}</figure>
-  </div>
+  <header><h2>Strangers stay at arm’s length</h2></header>
+  <ul>
+    <li>A person tries every widget before it’s listed.</li>
+    <li>A widget can’t see your files, your windows or what you type.</li>
+    <li>You see what it asks for before you install it.</li>
+  </ul>
+  <p><a href="docs/review.html">How review works</a></p>
 </section>
 
 <section class="last">
   <svg class="ock" viewBox="0 0 764 516" aria-hidden="true"><use class="body" href="ock.svg#body"/><use class="eyes" href="ock.svg#eyes"/></svg>
   <h2>What will yours look like?</h2>
-  <p class="go"><a class="button" href="playground/">Open the playground</a> <a class="button quiet" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/">Read the guides</a></p>
+  <p class="go"><a class="button" href="playground/">Open the playground</a></p>
 </section>

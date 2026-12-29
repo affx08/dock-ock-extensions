@@ -42,12 +42,13 @@ main, .top, .foot { transition: color .5s }
 .brand { display: flex; align-items: center; gap: .6rem; font: 800 1.25rem/1 var(--display); font-stretch: 110%; text-decoration: none; margin-right: auto }
 .brand svg { width: 2.6rem; height: 1.8rem }
 .top nav { display: flex; gap: .25rem }
-.top nav a { text-decoration: none; padding: .5rem .8rem; border-radius: 10px }
-.top nav a:hover, .find:hover { background: var(--wash) }
-body[data-page="marketplace"] [data-for="marketplace"], body[data-page="guides"] [data-for="guides"], body[data-page="playground"] [data-for="playground"] { background: var(--ink); color: var(--ground) }
-.find { display: flex; align-items: center; gap: .5rem; padding: .5rem .8rem; border-radius: 10px }
-.find svg { width: 1.05rem; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round }
-kbd { border: 1px solid var(--line); border-radius: 5px; padding: 0 .4em; font-size: .8em }
+.top :is(nav a, nav button) { position: relative; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 14px; color: var(--ink); transition: border-radius .25s var(--out) }
+.top nav svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+.top nav span { position: absolute; top: calc(100% + .45rem); right: 50%; translate: 50% 0; padding: .3rem .7rem; border-radius: 9px; background: var(--ink); color: var(--ground); font-size: .9rem; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .12s }
+.top nav :last-child span { right: 0; translate: 0 }
+.top nav :focus-visible span { opacity: 1 } @media (hover: hover) { .top nav :hover > span { opacity: 1 } }
+body[data-page="marketplace"] [data-for="marketplace"], body[data-page="guides"] [data-for="guides"], body[data-page="playground"] [data-for="playground"] { background: var(--ink); color: var(--ground) !important }
+@media (hover: hover) { .top :is(nav a, nav button):hover { background: var(--wash); border-radius: 50% } }
 .foot { padding: 5rem var(--side) 3rem; color: var(--soft); font-size: .97rem }
 .foot div { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2rem; margin-bottom: 3rem }
 .foot h2 { font-size: 1rem; margin-bottom: .7rem; color: var(--ink) }
@@ -73,7 +74,6 @@ h1.stretch span { display: block; white-space: nowrap }
 h1.stretch i { font-style: normal; display: inline-block }
 .lead { max-width: 43rem; margin-top: 1.2rem; font-size: clamp(1.06rem, 1.5vw, 1.22rem); line-height: 1.5 }
 .go { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; align-items: center; margin-top: 1.1rem }
-.go small { flex-basis: 100%; font-size: .97rem; color: var(--soft) }
 .picker { margin-top: 1.4rem }
 .picker div { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem }
 .picker p { margin-top: .45rem; color: var(--soft) }
@@ -145,37 +145,20 @@ input[type="range"]::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border-ra
 .code.line { border-radius: 14px }
 .t-c { color: #93B5A8; font-style: italic } .t-s { color: #C9F56A } .t-k { color: #FFA3DF } .t-n { color: #FFCB7A } .t-t { color: #8FD8FF } .t-p { color: #8CF0C8 }
 
-.widgets ul { border-top: 2px solid var(--ink) }
-.widgets li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem 2rem; align-items: center; border-bottom: 2px solid var(--ink) }
-.widgets button { font: 700 clamp(1.7rem, 4.4vw, 3.4rem)/1 var(--display); font-stretch: 78%; text-align: left; padding: .42em 0 .36em; transition: font-stretch .45s var(--out) }
-.widgets button:hover, .widgets button[aria-pressed="true"] { font-stretch: 126% }
-.widgets button[aria-pressed="true"]::before { content: ""; display: inline-block; width: .42em; height: .42em; border-radius: 50%; background: var(--pop); box-shadow: 0 0 0 2px var(--ink); margin-right: .35em; vertical-align: .1em }
 
-.manners .try { display: flex; flex-wrap: wrap; align-items: end; gap: 1.5rem 3rem; margin-bottom: 3.2rem }
 .switch { display: flex; align-items: center; gap: .7rem; cursor: pointer; min-height: 2.4rem }
 .switch input { appearance: none; width: 3rem; height: 1.75rem; border-radius: 1rem; background: var(--line); position: relative; margin: 0; cursor: pointer; transition: background .2s }
 .switch input::after { content: ""; position: absolute; width: 1.25rem; height: 1.25rem; left: .25rem; top: .25rem; border-radius: 50%; background: var(--ground); transition: transform .25s var(--out) }
 .switch input:checked { background: var(--ink) } .switch input:checked::after { transform: translateX(1.25rem) }
-.manners .aside { font-weight: 700; margin: 0 0 1.4rem }
 .manners dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 2rem 3rem }
 .manners dt { font: 700 1.22rem/1.2 var(--display); font-stretch: 92%; margin-bottom: .4rem }
 
-.make ol { display: grid; gap: 1.5rem; counter-reset: n }
-.make ol li { counter-increment: n; position: relative; padding-left: 3.2rem }
-.make ol li::before { content: counter(n); position: absolute; left: 0; top: -.15rem; font: 800 1.5rem/1.4 var(--display); width: 2.1rem; height: 2.1rem; text-align: center; background: var(--pop); color: var(--on-pop); border-radius: 10px }
-.make ol b { font: 700 1.22rem/1.3 var(--display) }
-.facts { display: grid; gap: 1.4rem; font-size: 1.12rem }
-.asks { background: var(--ink); color: var(--ground); border-radius: 28px; padding: 1.8rem }
-.asks figcaption { font: 700 1.35rem/1.2 var(--display); margin-bottom: 1.1rem }
-.asks li { padding: .8rem 0; border-top: 1px solid color-mix(in oklab, var(--ground) 25%, transparent) }
-.asks li span { display: block; opacity: .82; overflow-wrap: anywhere }
 .last { position: relative; isolation: isolate; text-align: center; --w: min(62rem, 130vw); --p: calc(var(--w) * .43 + 2.5rem); padding: var(--p) var(--side) 4rem; margin-top: 5rem; overflow: clip }
 .last h2 { font-size: clamp(2.3rem, 6.4vw, 5.6rem); letter-spacing: -.025em }
 
 .full { --face: var(--block, var(--ink)); --type: var(--on-block, var(--ground)); margin-top: clamp(5.5rem, 11vw, 10rem); background: var(--face); color: var(--type); --wash: color-mix(in oklab, var(--type) 12%, transparent); padding-bottom: clamp(4rem, 8vw, 7rem); transition: background .7s, color .5s }
 .full .band { padding-top: clamp(4rem, 8vw, 7rem) }
 .full .button { background: var(--type); color: var(--face) } .full .button.quiet { background: none; color: var(--type); box-shadow: inset 0 0 0 2px var(--type) }
-.full li::before { background: var(--on-block, var(--pop)) !important; color: var(--block, var(--on-pop)) !important }
 .full :focus-visible { outline-color: var(--type) }
 
 /* ---- extensions ---- */
@@ -190,8 +173,6 @@ input[type="range"]::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border-ra
 .card :is(h2, h3) a:focus-visible { outline: none } .card:has(:is(h2, h3) a:focus-visible) .shot { outline: 3px solid var(--ink); outline-offset: 3px }
 .card p { color: var(--soft); margin-top: .15rem }
 .card .wear { position: relative; z-index: 2; align-self: flex-start; margin-top: .7rem; padding: .4rem .95rem; border-radius: 10px; background: var(--ink); color: var(--ground); font-weight: 600 }
-.shelf .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)) }
-.shelf .card .shot { flex: none; height: 14rem }
 
 .band .card :is(h2, h3) { font-size: 1.32rem }
 .market > header { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem }
@@ -334,20 +315,16 @@ th { text-align: left; font-weight: 700 } th, td { padding: .6rem 1rem .6rem 0; 
     .cols, .ext .cols, .split { grid-template-columns: minmax(0, 1fr) }
 }
 @media (max-width: 40rem) {
-    .top { gap: .3rem .5rem } .top nav { order: 3; flex-basis: 100%; margin: 0 -.8rem } .top nav a { padding: .5rem .8rem } .find span, .find kbd { display: none }
+    .top nav { margin-right: -.6rem } .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
     .hero { --w: 150vw; --p: 9.5rem }
-    .widgets li { grid-template-columns: 1fr; gap: 0; padding-bottom: 1rem } .widgets button:hover, .widgets button[aria-pressed="true"] { font-stretch: 92% }
     .sheet { border-radius: 24px }
 }
-@media (hover: none) { .find kbd { display: none } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important } }
 
 /* ---- narrow screens and fingers, last so they win ---- */
-.make ol, .make ol > li, .make ol > li > * { min-width: 0 }
 .dk-item { -webkit-touch-callout: none } .dk-item.held { filter: drop-shadow(0 8px 16px rgb(0 10 6 / .4)) }
 @media (pointer: coarse) {
     .chips { gap: .5rem } .chips label > span { padding: .6rem 1rem } .picker label > span { padding: .6rem 1rem .6rem .65rem }
-    .find, .top nav a { min-height: 2.75rem; min-width: 2.75rem; justify-content: center; display: flex; align-items: center }
     select { min-height: 2.75rem } input[type="range"] { height: 2.75rem }
     input[type="range"]::-webkit-slider-thumb { width: 1.8rem; height: 1.8rem; margin-top: -10px } input[type="range"]::-moz-range-thumb { width: 1.8rem; height: 1.8rem }
     .colour input { width: 2.75rem; height: 2.75rem } .colour button, .switch, .back { min-height: 2.75rem } .back { display: inline-flex; align-items: center; margin-bottom: .8rem }
@@ -362,7 +339,7 @@ th { text-align: left; font-weight: 700 } th, td { padding: .6rem 1rem .6rem 0; 
     .scroll > * { flex: none } .picker label > span { white-space: nowrap }
     .hero .picker { width: 100% }
     .tabs.scroll { padding-bottom: 0 !important } .ground .controls { min-height: 0; margin-inline: calc(var(--side) * -.5) }
-    .code.line pre { margin-right: 4.7rem; padding-right: 0 } .make ol li { padding-left: 2.7rem }
+    .code.line pre { margin-right: 4.7rem; padding-right: 0 }
     .foot div { grid-template-columns: 1fr 1fr }
     /* tables become lists, so nothing has to be scrolled sideways */
     .table thead { position: absolute; opacity: 0; pointer-events: none } .table :is(table, tbody, tr, td) { display: block }
@@ -370,11 +347,9 @@ th { text-align: left; font-weight: 700 } th, td { padding: .6rem 1rem .6rem 0; 
     .table td[data-name]::before { content: attr(data-name) ": "; color: var(--quiet) } .table td:first-child code { white-space: normal }
 }
 @media (max-width: 40rem) {
-    .band { padding-top: 4.5rem } .ground, .ext { padding-top: 1.2rem } .market { padding-top: 1.5rem } .full .band { padding-top: 3.5rem }
-    .top { padding-block: .7rem .4rem } .top nav { justify-content: space-between } .top nav a { padding-inline: .7rem }
+    .ground, .ext { padding-top: 1.2rem } .market { padding-top: 1.5rem } .full .band { padding-top: 3.5rem }
     h1.stretch { font-size: min(11.7vw, 4.2rem) } .hero { --p: 8.6rem }
     .button { justify-content: center } .go .button, .band > p .button { flex: 1 1 100% } .play .row .button { flex: 1 1 auto } .ground > header .row { flex: 1 1 100% } .ground .picker p { display: none }
-    .shelf .card .shot { height: 11rem } .invite .button { width: 100% }
     .side summary { background: var(--wash); border-radius: 14px; margin-bottom: .3rem; padding: 1rem } .side summary::after { content: ""; float: right; width: .55rem; height: .55rem; border: solid currentColor; border-width: 0 2.5px 2.5px 0; rotate: 45deg; margin-top: .05rem } .side details[open] summary::after { rotate: 225deg; margin-top: .3rem }
     #search { margin-top: 1rem; width: calc(100vw - 1.2rem) } #search ul { max-height: 60dvh }
     body[data-edge="left"] { padding: 0 0 0 3.6rem } body[data-edge="right"] { padding: 0 3.6rem 0 0 }
@@ -384,9 +359,6 @@ th { text-align: left; font-weight: 700 } th, td { padding: .6rem 1rem .6rem 0; 
 }
 
 /* ---- finding the way: the path on the landing page, and pictures in the guides ---------------------------------- */
-.widgets .after { margin-top: 1.8rem; display: block } .widgets .after a { margin: 0; padding: 0 }
-.make ol.path { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.6rem), 1fr)); gap: 1.6rem 1.5rem; margin: 1.3rem 0 2.6rem }
-.make .path li { margin: 0 } .make .path a { font: 700 1.16rem/1.3 var(--display) } .make .path p { margin: .3rem 0 0 }
 article .before { color: var(--quiet) }
 .shotpic img { height: auto } .shotpic img:not(.small) { max-width: 44rem } .shotpic .small { width: 6rem; border-radius: 0 }
 
@@ -404,9 +376,6 @@ article .before { color: var(--quiet) }
 @media (max-width: 700px) { #away { right: .7rem; bottom: 5.4rem } body[data-edge="right"] #away { bottom: .7rem } }
 @media print { #dock, #away { display: none } }
 
-/* ---- a small section for a small invitation ---- */
-.full:has(.make) { margin-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(2.4rem, 4vw, 3.4rem) } .full .make { padding-top: clamp(2.4rem, 4vw, 3.4rem) }
-.make > header { margin-bottom: 1.6rem } .make h2 { font-size: clamp(1.8rem, 3.6vw, 2.9rem) } .make ol.path { margin-bottom: 2rem }
 .foot .by { text-decoration: underline }
 
 /* ---- surprises ---- */
@@ -417,4 +386,36 @@ article .before { color: var(--quiet) }
 #egg { position: fixed; z-index: 40; left: 50%; top: 1.2rem; translate: -50% -6rem; width: max-content; max-width: calc(100vw - 2rem); padding: .8rem 1.3rem; border-radius: 14px; background: var(--pop); color: var(--on-pop); font-weight: 700; text-align: center; box-shadow: 0 10px 30px rgb(0 10 6 / .35); visibility: hidden; transition: translate .4s var(--out), visibility 0s .4s }
 #egg.on { translate: -50% 0; visibility: visible; transition: translate .4s var(--out), visibility 0s }
 .rain { position: fixed; inset: 0; z-index: 39; pointer-events: none; overflow: clip } .rain svg { position: absolute; top: -4rem; color: var(--pop); animation: rain 3s linear both } @keyframes rain { to { transform: translateY(calc(100vh + 8rem)) rotate(var(--turn)) } }
-@media (max-width: 56rem) { .top > .button { display: none } }   /* no room; the first page and the footer have it too */
+
+/* ---- the landing page: one idea and one thing to do in each part, with air around it ------------------------------ */
+[data-page="home"] .band { padding-top: clamp(8.5rem, 17vw, 16rem) }
+[data-page="home"] .band > header { margin-bottom: clamp(2.6rem, 5vw, 4.5rem) }
+[data-page="home"] .band > p { margin-top: clamp(2.6rem, 4vw, 3.6rem) }
+[data-page="home"] .band > header p { font-size: clamp(1.14rem, 1.6vw, 1.35rem); color: var(--soft) }
+[data-page="home"] .lead { max-width: 27rem; margin-top: 1.6rem }
+[data-page="home"] .go { margin-top: 2rem }
+[data-page="home"] .picker { margin-top: 2.2rem } [data-page="home"] .picker p { margin-top: .3rem }
+[data-page="home"] .picker label > span { padding: .55rem; font-size: 0; gap: 0; background: none } [data-page="home"] .picker label > span::before { width: 1.7rem; height: 1.7rem; border-radius: 9px }
+.widgets ul { display: flex; flex-wrap: wrap; gap: .3em 1em; font-size: clamp(2rem, 5vw, 4.2rem) }
+.widgets button { font: 700 1em/1.12 var(--display); font-stretch: 84%; color: var(--soft); transition: color .2s } .widgets button:is(:hover, [aria-pressed="true"]) { color: var(--ink) } .widgets button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .16em }
+.manners .chips { gap: .6rem } .manners .chips span { padding: .7rem 1.5rem; border-radius: 14px; font-weight: 600 }
+.shelf .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem 2rem } .shelf .card { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 1rem } .shelf .shot { grid-column: 1 / -1; height: clamp(13rem, 24vw, 20rem) } .shelf .card :is(p) { display: none } .shelf .card :is(h3, .wear) { margin: 0 }
+[data-page="home"] .full { margin-top: clamp(8.5rem, 17vw, 16rem); padding-bottom: clamp(5rem, 9vw, 9rem) } [data-page="home"] .full .band { padding-top: clamp(5rem, 9vw, 9rem) } [data-page="home"] .full header p { color: inherit }
+.safe ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2.4rem clamp(2rem, 5vw, 5rem) } .safe li { font: 600 1.4rem/1.35 var(--display); font-stretch: 92%; text-wrap: balance }
+.last { margin-top: clamp(6rem, 11vw, 11rem) } .foot { padding-top: clamp(6rem, 10vw, 9rem) }
+.foot .legal { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-bottom: 1rem }
+@media (max-width: 48rem) {
+    .shelf .cards { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--side) * -1); padding-inline: var(--side); scroll-padding-inline: var(--side) } .shelf .cards::-webkit-scrollbar { display: none }
+    .shelf .card { flex: 0 0 min(80vw, 22rem); scroll-snap-align: start }
+}
+@media (max-width: 40rem) {
+    :root { --side: 1.6rem }
+    .top { padding-block: 1rem; flex-wrap: nowrap } .brand { flex: none }
+    @media (max-width: 23rem) { .top nav { gap: 0 } .top :is(nav a, nav button) { width: 2.75rem } .brand svg { width: 2.2rem } }
+    h1.stretch { font-size: min(10.9vw, 4.2rem) } .hero { --p: 11rem }
+    [data-page="home"] .go .button, [data-page="home"] .band > p .button { flex: 0 1 auto; padding: 1rem 1.7rem }
+    [data-page="home"] .picker label:nth-child(n + 8) { display: none } [data-page="home"] .picker div { justify-content: center !important; gap: 0 }
+    .widgets ul { display: grid; gap: .45em; font-size: 2.3rem }
+    .safe li { font-size: 1.3rem }
+    .foot div { gap: 3rem 1.5rem }
+}

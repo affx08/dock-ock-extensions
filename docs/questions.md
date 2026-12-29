@@ -20,6 +20,17 @@ It doesn't run on other desktops, such as GNOME, Cinnamon or Xfce, because it as
 
 To see what you have, open **System Settings** and choose **About this System**.
 
+## What else can the app do?
+
+The dock on this website can't see your computer. The one in the app can:
+
+- **See a window before you pick it.** Point at an app for live pictures of its windows. Point at a picture, and that window shows at full size.
+- **Play and pause from the icon.** Point at an app that's playing something, and its artwork and controls rise out of the dock.
+- **Counts and progress.** Unread messages, downloads and copies show on the icon of the app they belong to.
+- **Get out of the way.** Hide it always, only when a window needs the space, or only in fullscreen.
+- **One screen or all of them.** Keep it on the main screen, on every screen, or on the one you're using.
+- **Your icon theme.** Icons come from the theme you chose in Plasma, and change with it.
+
 ## Can I use it already?
 
 Yes, on CachyOS, Arch Linux and others like them. [Get Dock-Ock](install.md) has the download and the steps. Packages for other distributions aren't there yet.

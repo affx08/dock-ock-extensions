@@ -12,7 +12,8 @@ const mark = first => {
         // On a phone the row scrolls sideways, so bring the chosen one into it without moving the page.
         if (r.checked && row.scrollWidth > row.clientWidth) { const l = r.parentNode; row.scrollTo({ left: l.offsetLeft - row.offsetLeft - (row.clientWidth - l.offsetWidth) / 2, behavior: first === true ? "instant" : "smooth" }) }
     }
-    about.textContent = now.about ?? "A mix of your own";
+    // The landing page shows only colours, so there the line below them says the name.
+    about.textContent = document.body.dataset.page === "home" ? now.name ?? "Your own" : now.about ?? "A mix of your own";
 };
 let last = null;
 row.addEventListener("pointerdown", e => last = { x: e.clientX, y: e.clientY });
