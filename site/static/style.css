@@ -410,7 +410,7 @@ article .before { color: var(--quiet) }
 }
 @media (max-width: 40rem) {
     :root { --side: 1.6rem }
-    .top { padding-block: 1rem; flex-wrap: nowrap } .brand { flex: none }
+    .top { padding-block: 1rem; flex-wrap: nowrap; column-gap: .5rem } .brand { flex: none }
     @media (max-width: 23rem) { .top nav { gap: 0 } .top :is(nav a, nav button) { width: 2.75rem } .brand svg { width: 2.2rem } }
     h1.stretch { font-size: min(10.9vw, 4.2rem) } .hero { --p: 11rem }
     [data-page="home"] .go .button, [data-page="home"] .band > p .button { flex: 0 1 auto; padding: 1rem 1.7rem }
