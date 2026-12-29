@@ -40,7 +40,7 @@ export function buildSite({ at, dist, read, write, zip, filesIn, extensions, sit
         const values = {
             title: escape(title), description: escape(description), body, kind, page: name, up, repo, url: site.url, issues: repo + "/issues",
             dock: '<div id="dock"></div>\n<button type="button" id="away"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="13" width="15" height="4.5" rx="1.6"/><path d="M6 4.5l4 4 4-4"/></svg><span>Hide dock</span></button>', scripts: scripts.map(s => `<script type="module" src="${up}${s}"></script>`).join("\n"),
-            download: site.download ? `<a class="button" href="${escape(site.download)}">Get Dock-Ock</a>` : ""
+            download: `<a class="button" href="${up}docs/install.html">Get Dock-Ock</a>`
         };
         write(file, layout.replace(/\{\{(\w+)\}\}/g, (_, k) => values[k] ?? ""));
         pages++;
@@ -72,7 +72,7 @@ export function buildSite({ at, dist, read, write, zip, filesIn, extensions, sit
     const home = {
         asks: `<ul>${asks(byId["dockock.weather"])}</ul>`,
         shelf: `<ul class="cards">${featured.map(e => card(e, "")).join("")}</ul>`,
-        get: (site.download ? `<a class="button" href="${escape(site.download)}">Get Dock-Ock</a> ` : "") + `<a class="button${site.download ? " quiet" : ""}" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/">Read the guides</a>` + `<small>${site.download ? "Runs" : "You can’t download Dock-Ock yet. It runs"} on <a href="docs/questions.html#which-linux-does-it-run-on">any Linux distribution</a> with KDE Plasma 6 and Wayland.</small>`
+        get: `<a class="button" href="docs/install.html">Get Dock-Ock</a> <a class="button quiet" href="marketplace/">Browse the marketplace</a> <a class="button quiet" href="docs/">Read the guides</a><small>Free, for KDE Plasma 6 with Wayland. The first download is for CachyOS, Arch Linux and others like them.</small>`
     };
     page("index.html", {
         title: "Dock-Ock, the dock that changes its skin", description: "A dock for KDE Plasma that you can make your own: pick its shape, what it’s made of and how it moves, and add widgets other people made.",
@@ -123,8 +123,7 @@ ${prefs.length ? `<h2>What you can change</h2><ul class="plain">${prefs.map(p =>
         repo, apiVersion: rules.apiVersion, categories: rules.categories.join(", "), fileTypes: rules.fileTypes.join(", "),
         imports: list(rules.imports.filter(i => !["QtQuick", "DockOck.Api"].includes(i))), "limits.megabytes": rules.limits.totalBytes / 1048576, "size.icon": rules.dock.size.icon.join(" to "),
         ...Object.fromEntries(Object.entries(rules.limits).map(([k, v]) => ["limits." + k, v])),
-        notyet: site.download ? "" : "**Dock-Ock can’t be downloaded yet.** Until it can, you can read these guides, [download the starter files](resources.md) and design a dock in the [playground](../playground/). To run a widget, you need the app.",
-        canget: site.download ? `Yes. [Get Dock-Ock](${site.download}).` : "Not yet. The marketplace, these guides and the [playground](../playground/) are already open, so you can look around and try docks in your browser.",
+        ...Object.fromEntries(Object.entries(site.app).map(([k, v]) => ["app." + k, v])),
         permissions: table(["Permission", "What it allows"], Object.entries(rules.permissions).map(([k, p]) => [`\`${k}${p.takesHost ? ":<site>" : ""}\``, p.takesHost ? "Connect to the sites you name" : p.detail])),
         codeRules: ["error", "warning"].map(level => `### ${level === "error" ? "Must fix" : "Advice"}\n\n${rules.code.filter(r => r.level === level).map(r => "- " + r.message.replace(/</g, "&lt;")).join("\n")}`).join("\n\n"),
         dockChoices: Object.entries(names.choices).map(([key, c]) => `### ${key}\n\n${c.about}\n\n${table(["Value", "What it looks like"], rules.dock[key].map((v, i) => [`\`${v}\`${i ? "" : " (normal)"}`, c.values[v] ?? missing(key + "." + v)]))}`).join("\n\n"),

@@ -2,7 +2,7 @@
 
 You need three things: Dock-Ock, a text editor and a terminal. This page gets them ready and explains the few commands you'll use.
 
-{{notyet}}
+If you don't have Dock-Ock yet, [get it first](install.md).
 
 ## 1. A text editor
 

@@ -1,12 +1,17 @@
 {
   "repo": "https://github.com/affx08/dock-ock-extensions",
   "url": "https://affx08.github.io/dock-ock-extensions/",
-  "download": "",
+  "app": {
+    "version": "0.3.0",
+    "file": "dock-ock-0.3.0-1-x86_64.pkg.tar.zst",
+    "sha256": "3ceb0df7389be2860c5c0a3d9ff03f46728b12c47ea80ccb523ed3fe94195593"
+  },
   "docs": [
     {
       "title": "Start here",
       "pages": [
         "start",
+        "install",
         "setup",
         "first-dock",
         "qml",

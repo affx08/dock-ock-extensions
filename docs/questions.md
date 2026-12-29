@@ -14,7 +14,7 @@ Plasma draws the live blur, for all windows. In Dock-Ock's settings, open **Appe
 
 ## Which Linux does it run on?
 
-What counts is the desktop, not the distribution. Dock-Ock is made for **KDE Plasma 6 with Wayland**, and any distribution can have that: Fedora KDE, Kubuntu, KDE neon, Arch, openSUSE and others.
+What counts is the desktop, not the distribution. Dock-Ock is made for **KDE Plasma 6 with Wayland**, and any distribution can have that. The [download](install.md) is for Arch Linux, CachyOS and others like them so far.
 
 It doesn't run on other desktops, such as GNOME, Cinnamon or Xfce, because it asks Plasma for your windows and their live pictures. It also doesn't run on X11, Windows or macOS.
 
@@ -22,7 +22,7 @@ To see what you have, open **System Settings** and choose **About this System**.
 
 ## Can I use it already?
 
-{{canget}}
+Yes, on CachyOS, Arch Linux and others like them. [Get Dock-Ock](install.md) has the download and the steps. Packages for other distributions aren't there yet.
 
 ## I've never written code. Can I make something?
 

@@ -417,3 +417,4 @@ article .before { color: var(--quiet) }
 #egg { position: fixed; z-index: 40; left: 50%; top: 1.2rem; translate: -50% -6rem; width: max-content; max-width: calc(100vw - 2rem); padding: .8rem 1.3rem; border-radius: 14px; background: var(--pop); color: var(--on-pop); font-weight: 700; text-align: center; box-shadow: 0 10px 30px rgb(0 10 6 / .35); visibility: hidden; transition: translate .4s var(--out), visibility 0s .4s }
 #egg.on { translate: -50% 0; visibility: visible; transition: translate .4s var(--out), visibility 0s }
 .rain { position: fixed; inset: 0; z-index: 39; pointer-events: none; overflow: clip } .rain svg { position: absolute; top: -4rem; color: var(--pop); animation: rain 3s linear both } @keyframes rain { to { transform: translateY(calc(100vh + 8rem)) rotate(var(--turn)) } }
+@media (max-width: 56rem) { .top > .button { display: none } }   /* no room; the first page and the footer have it too */

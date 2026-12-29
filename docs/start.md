@@ -9,7 +9,7 @@ You can make two things:
 
 Either one is a folder with a few text files in it. That folder is called an **extension**.
 
-{{notyet}}
+To run what you make, you need [Dock-Ock itself](install.md). You can read the guides and design a dock in the [playground](../playground/) without it.
 
 ## Where to begin
 

@@ -4,6 +4,8 @@ What changed in the API and in the marketplace. New at the top.
 
 ## December 2026
 
+**Dock-Ock can be downloaded.** [Get version 0.3.0](install.md), for CachyOS, Arch Linux and others like them.
+
 **API version 1.** The first one:
 
 - Widgets with a [tile](api-widget.md) and a [panel](api-panel.md), [ready-made parts](api-parts.md) and [theme colours](api-theme.md)
