@@ -89,6 +89,14 @@
         "resources",
         "changelog"
       ]
+    },
+    {
+      "title": "Legal",
+      "pages": [
+        "license",
+        "privacy",
+        "notices"
+      ]
     }
   ],
   "moved": {

@@ -4,6 +4,14 @@
 
 No. The extensions, these guides and the marketplace's tools are, and they're [on GitHub]({{repo}}).
 
+## Is it free? What does it know about me?
+
+It's free, at home and at work. [Dock-Ock's license](license.md) says what you may do with it. It has no account, no ads and no tracking, and [Privacy](privacy.md) lists every site it connects to.
+
+## Why is my dock not blurred?
+
+Plasma draws the live blur, for all windows. In Dock-Ock's settings, open **Appearance** and look under **Live blur**. If blur is off in Plasma, there's a button that turns it on. Then lower **Tint** to let more of it through. Solid and Paper docks cover everything, so they have no blur.
+
 ## Which Linux does it run on?
 
 What counts is the desktop, not the distribution. Dock-Ock is made for **KDE Plasma 6 with Wayland**, and any distribution can have that: Fedora KDE, Kubuntu, KDE neon, Arch, openSUSE and others.

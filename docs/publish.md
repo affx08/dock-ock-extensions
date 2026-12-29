@@ -41,6 +41,7 @@ You don't need a new pull request. Open your folder in your fork and upload the 
 - Code that's hidden, scrambled, or loaded from the internet
 - Mining, or anything else that uses the computer for you
 - Hateful, sexual or illegal content
+- Pictures, names, logos or code that belong to somebody else, unless they allow it. If it happens to you, [tell us](license.md#if-something-here-belongs-to-you)
 - A copy of an existing extension with nothing new. Improve the original with its author instead
 
 ## Updates
